@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل المطورين — محفظة الليرة السورية / الدولار</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --accent: #7c3aed;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --code-bg: #1e293b;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  direction: rtl;
+}
+
+/* Cover */
+.cover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cover .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.cover h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.cover .subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+.cover .meta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.cover .meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Layout */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* TOC */
+.toc {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  margin: -2rem auto 2rem;
+  max-width: 960px;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.toc h2 {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.toc ol {
+  columns: 2;
+  column-gap: 2rem;
+  padding-right: 1.2rem;
+}
+
+.toc li {
+  margin-bottom: 0.4rem;
+  break-inside: avoid;
+}
+
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s;
+}
+
+.toc a:hover {
+  color: var(--primary);
+}
+
+/* Sections */
+.section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section h2 .num {
+  background: var(--primary);
+  color: white;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.section h3 {
+  font-size: 1.15rem;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+  font-weight: 600;
+}
+
+.section h4 {
+  font-size: 1rem;
+  color: var(--primary-dark);
+  margin: 1.25rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.section p {
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.section ul, .section ol {
+  margin: 0.5rem 0 1rem 0;
+  padding-right: 1.5rem;
+}
+
+.section li {
+  margin-bottom: 0.35rem;
+}
+
+.section strong {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+th {
+  padding: 0.85rem 1rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Code / Diagrams */
+pre {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  direction: ltr;
+  text-align: left;
+  border: 1px solid #334155;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  background: #f1f5f9;
+  color: var(--primary-dark);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  direction: ltr;
+  display: inline-block;
+}
+
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* Blockquote */
+blockquote {
+  background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+  border-right: 4px solid var(--warning);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+  color: #92400e;
+}
+
+blockquote strong {
+  color: #78350f;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.card h4 {
+  color: var(--primary);
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.card p, .card li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Feature boxes */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.feature-box {
+  padding: 1.25rem;
+  border-radius: 10px;
+}
+
+.feature-box.yes {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.feature-box.no {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.feature-box h4 {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.feature-box.yes h4 { color: #047857; }
+.feature-box.no h4 { color: #b91c1c; }
+
+.feature-box ul {
+  padding-right: 1.2rem;
+  font-size: 0.9rem;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  margin: 1.5rem 0;
+  padding-right: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  right: 0.6rem;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--primary), var(--accent));
+  border-radius: 3px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  right: -1.65rem;
+  top: 0.4rem;
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.timeline-item h4 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Wireframe */
+.wireframe {
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 1.5rem;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  margin: 1rem 0;
+  border: 2px solid #334155;
+}
+
+/* Color swatches */
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.color-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 2px solid rgba(0,0,0,0.1);
+}
+
+/* Steps */
+.steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 12px;
+  border: 1px solid #bae6fd;
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.step {
+  background: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.step-arrow {
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+/* Phases bar */
+.phases-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.phase {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 1rem 0.75rem;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 80px;
+}
+
+.phase-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.phase-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.phase-duration {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.phase-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  font-size: 1.2rem;
+  padding: 0 0.25rem;
+}
+
+/* Footer */
+.doc-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+/* Print */
+@media print {
+  body { background: white; }
+  .cover { padding: 2rem; }
+  .toc { box-shadow: none; margin-top: 0; }
+  .section { box-shadow: none; break-inside: avoid; }
+  .toc ol { columns: 1; }
+}
+
+@media (max-width: 768px) {
+  .cover h1 { font-size: 1.75rem; }
+  .toc ol { columns: 1; }
+  .section { padding: 1.25rem; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <header class="cover">
+    <div class="cover-content">
+      <div class="badge">وثيقة تقنية — فريق التطوير</div>
+      <h1>دليل المطورين — محفظة الليرة السورية / الدولار</h1>
+      <p class="subtitle">Laravel (Backend) + تطبيق موبايل + Vue.js (لوحة التحكم فقط)</p>
+      <p style="opacity:0.85;max-width:600px;margin:0 auto 1.5rem;font-size:0.95rem;">وثيقة تقنية موجهة لفريق التطوير — لا تحتوي على كود، بل على الأفكار المعمارية، المتطلبات، التكاملات، والموافقات المطلوبة.</p>
+      <div class="meta"><span>الإصدار: 1.1</span><span>التاريخ: يوليو 2026</span></div>
+    </div>
+  </header>
+
+  <nav class="toc"><h2>فهرس المحتويات</h2><ol><li><a href="#Laravel-Backend-تطبيق-موبايل-Vuejs-لوحة-التحكم-فقط">1. Laravel (Backend) + تطبيق موبايل + Vue.js (لوحة التحكم فقط)</a></li><li><a href="#1-نظرة-عامة-على-المشروع">2. 1. نظرة عامة على المشروع</a></li><li><a href="#2-المعمارية-التقنية-Architecture">3. 2. المعمارية التقنية (Architecture)</a></li><li><a href="#3-كيف-يعمل-النظام؟-Business-Logic">4. 3. كيف يعمل النظام؟ (Business Logic)</a></li><li><a href="#4-التكاملات-الخارجية">5. 4. التكاملات الخارجية</a></li><li><a href="#5-الأمان-Security">6. 5. الأمان (Security)</a></li><li><a href="#6-الموافقات-والامتثال-القانوني-Compliance">7. 6. الموافقات والامتثال القانوني (Compliance)</a></li><li><a href="#7-هيكل-قاعدة-البيانات-مفاهيمي">8. 7. هيكل قاعدة البيانات (مفاهيمي)</a></li><li><a href="#8-واجهات-API-مفاهيمية">9. 8. واجهات API (مفاهيمية)</a></li><li><a href="#9-هيكل-المشروع-Project-Structure">10. 9. هيكل المشروع (Project Structure)</a></li><li><a href="#10-البنية-التحتية-Infrastructure">11. 10. البنية التحتية (Infrastructure)</a></li><li><a href="#11-الاختبار-Testing-Strategy">12. 11. الاختبار (Testing Strategy)</a></li><li><a href="#12-المراقبة-والتنبيهات-Monitoring">13. 12. المراقبة والتنبيهات (Monitoring)</a></li><li><a href="#13-المخاطر-التقنية-والتخفيف-منها">14. 13. المخاطر التقنية والتخفيف منها</a></li><li><a href="#14-الحزم-والمكتبات-المقترحة">15. 14. الحزم والمكتبات المقترحة</a></li><li><a href="#15-قرارات-يجب-اتخاذها-قبل-البدء">16. 15. قرارات يجب اتخاذها قبل البدء</a></li><li><a href="#16-ملخص">17. 16. ملخص</a></li></ol></nav>
+
+  <main class="container">
+    <section class="section" id="Laravel-Backend-تطبيق-موبايل-Vuejs-لوحة-التحكم-فقط">
+<h2><span class="num">1</span> Laravel (Backend) + تطبيق موبايل + Vue.js (لوحة التحكم فقط)</h2>
+<p><strong>الإصدار:</strong> 1.1</p>
+<p><strong>التاريخ:</strong> يوليو 2026</p>
+<p><strong>الغرض:</strong> وثيقة تقنية موجهة لفريق التطوير — لا تحتوي على كود، بل على الأفكار المعمارية، المتطلبات، التكاملات، والموافقات المطلوبة.</p>
+</section>
+<section class="section" id="1-نظرة-عامة-على-المشروع">
+<h2><span class="num">2</span> 1. نظرة عامة على المشروع</h2>
+<h3>1.1 ما هو المشروع؟</h3>
+<p>منصة محفظة مالية <strong>بالعملات التقليدية (Fiat)</strong> تدعم <strong>الليرة السورية (SYP)</strong> و<strong>الدولار الأمريكي (USD)</strong>، تتيح للمستخدمين عبر <strong>تطبيق موبايل</strong>:</p>
+<ul><li><strong>عرض</strong> الأرصدة بالليرة والدولار</li><li><strong>استقبال</strong> الأموال (إيداع)</li><li><strong>إرسال</strong> الأموال (تحويل لمستخدم آخر أو سحب خارجي)</li><li><strong>متابعة</strong> سجل المعاملات</li></ul>
+<p><strong>لا يوجد دعم لعملات رقمية (Crypto) في المرحلة الحالية</strong> — لا USDT ولا Bitcoin ولا غيرها.</p>
+<p><strong>لا يوجد تداول أو صرف بين العملات</strong> في النطاق الأولي — فقط إدارة رصيد كل عملة على حدة.</p>
+<h3>1.2 توزيع الواجهات</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>الواجهة</th><th>التقنية</th><th>الجمهور</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td><strong>تطبيق المستخدم</strong></td><td>موبايل (iOS + Android)</td><td>المستخدم النهائي</td><td>التسجيل، المحفظة، الإيداع، الإرسال، السجل</td></tr>
+<tr><td><strong>لوحة التحكم</strong></td><td>Vue.js 3 (SPA ويب)</td><td>المشرفون والإدارة</td><td>إدارة المستخدمين، المعاملات، الموافقات، التقارير</td></tr>
+<tr><td><strong>الخادم</strong></td><td>Laravel 11 (REST API)</td><td>—</td><td>منطق الأعمال، الأمان، قاعدة البيانات</td></tr>
+</tbody></table></div>
+<blockquote><p><strong>ملاحظة معمارية:</strong> Vue.js <strong>ليس</strong> واجهة المستخدم النهائي. لا يوجد موقع ويب عام للمستخدمين في المرحلة الأولى.</p></blockquote>
+<h3>1.3 نطاق المشروع (Scope)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ضمن النطاق</th><th>خارج النطاق</th></tr></thead>
+<tbody>
+<tr><td>تطبيق موبايل (iOS + Android) للمستخدمين</td><td>موقع ويب للمستخدمين النهائيين</td></tr>
+<tr><td>محفظة بالليرة السورية والدولار</td><td>عملات رقمية (USDT, BTC, ETH, …)</td></tr>
+<tr><td>تسجيل ودخول المستخدمين</td><td>تداول أو صرف بين العملات</td></tr>
+<tr><td>إيداع وسحب وتحويل داخلي</td><td>شراء عملات ببطاقة ائتمان</td></tr>
+<tr><td>سجل المعاملات</td><td>تطبيق ويب للمستخدم (مرحلة لاحقة إن لزم)</td></tr>
+<tr><td>لوحة تحكم إدارية (Vue.js)</td><td>Staking أو استثمار</td></tr>
+<tr><td>إشعارات (Push + بريد)</td><td>دعم عملات إضافية غير SYP/USD</td></tr>
+<tr><td>KYC والتحقق من الهوية</td><td></td></tr>
+</tbody></table></div>
+<h3>1.4 العملات المدعومة</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>العملة</th><th>الرمز</th><th>ملاحظات</th></tr></thead>
+<tbody>
+<tr><td><strong>الليرة السورية</strong></td><td>SYP</td><td>العملة المحلية الأساسية</td></tr>
+<tr><td><strong>الدولار الأمريكي</strong></td><td>USD</td><td>عملة ثانية للتعاملات الدولية</td></tr>
+</tbody></table></div>
+<p>كل مستخدم يملك <strong>رصيدين منفصلين</strong> (حساب SYP وحساب USD) ضمن نفس المحفظة.</p>
+</section>
+<section class="section" id="2-المعمارية-التقنية-Architecture">
+<h2><span class="num">3</span> 2. المعمارية التقنية (Architecture)</h2>
+<h3>2.1 هيكل النظام العام</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│              المستخدم النهائي — تطبيق موبايل                 │
+│         (iOS / Android — Flutter أو React Native)           │
+└────────────────────────┬────────────────────────────────────┘
+                         │ HTTPS / REST API
+┌────────────────────────▼────────────────────────────────────┐
+│                  Laravel Backend API                         │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────────┐  │
+│  │ Auth     │ │ Wallet   │ │ Tx       │ │ Notification │  │
+│  │ Module   │ │ Module   │ │ Module   │ │ Module       │  │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────────┘  │
+└────────┬───────────────┬──────────────────┬─────────────────┘
+         │               │                  │
+    ┌────▼────┐    ┌─────▼─────┐     ┌─────▼─────┐
+    │ MySQL/  │    │ Redis     │     │ Queue     │
+    │ Postgres│    │ (Cache)   │     │ (Jobs)    │
+    └─────────┘    └───────────┘     └───────────┘
+
+┌─────────────────────────────────────────────────────────────┐
+│           المشرفون — لوحة التحكم (Vue.js SPA)                │
+│     إدارة المستخدمين | المعاملات | الموافقات | التقارير      │
+└────────────────────────┬────────────────────────────────────┘
+                         │ HTTPS / REST API (Admin)
+                         ▼
+                  Laravel Backend API</pre></div>
+<h3>2.2 تقسيم المسؤوليات</h3>
+<div class="cards">
+  <div class="card"><h4>🖥️ Frontend</h4><p>Vue.js 3 + Pinia + Vue Router + TailwindCSS</p></div>
+  <div class="card"><h4>⚙️ Backend</h4><p>Laravel 11 + Sanctum + Horizon + MySQL</p></div>
+  <div class="card"><h4>⛓️ Blockchain</h4><p>TRC20 + TronGrid API + iexbase/tron-api</p></div>
+  <div class="card"><h4>🔐 Security</h4><p>AES-256 + 2FA + KMS + Cold Wallet</p></div>
+</div>
+
+<h4>تطبيق الموبايل — iOS + Android</h4>
+<ul><li><strong>المنصة:</strong> Flutter (موصى به) أو React Native — قرار يُتخذ مع الفريق</li><li>واجهة المستخدم: الرصيد، الإيداع، الإرسال، السجل، الملف الشخصي</li><li>Push Notifications (Firebase Cloud Messaging)</li><li>التحقق من صحة المدخلات على مستوى العميل</li><li>دعم RTL للغة العربية</li><li>Biometric Login (بصمة / Face ID) — اختياري</li><li>Offline-aware UI (عرض آخر بيانات مع تنبيه عند انقطاع الاتصال)</li></ul>
+<h4>لوحة التحكم — Vue.js 3</h4>
+<ul><li><strong>SPA</strong> باستخدام Vue 3 + Vue Router + Pinia</li><li><strong>للمشرفين فقط</strong> — ليست واجهة المستخدم النهائي</li><li>إدارة المستخدمين، المعاملات، طلبات الإيداع والسحب</li><li>مراجعة KYC والموافقات</li><li>تقارير وإحصائيات وإعدادات النظام</li><li>دعم RTL للغة العربية</li><li>Responsive Design (ديسكتوب أساساً، مع دعم تابلت)</li></ul>
+<h4>Backend — Laravel 11</h4>
+<ul><li><strong>RESTful API</strong> محمي بـ Laravel Sanctum (توكنات للموبايل + الجلسات للوحة الإدارة)</li><li>إدارة المحافظ والأرصدة (SYP / USD)</li><li>معالجة طلبات الإيداع والسحب والتحويل</li><li>نظام موافقات إدارية للعمليات الحساسة</li><li>Jobs و Queues لمعالجة الإشعارات والعمليات غير المتزامنة</li><li>سجلات تدقيق (Audit Logs)</li><li>Rate Limiting وصلاحيات متعددة المستويات</li></ul>
+<h4>قاعدة البيانات</h4>
+<ul><li><strong>MySQL 8</strong> أو <strong>PostgreSQL 15</strong></li><li>جداول: users, wallets, wallet_balances, transactions, deposit_requests, withdrawal_requests, transfers, admin_users, audit_logs, settings</li></ul>
+<h4>Redis</h4>
+<ul><li>تخزين مؤقت للأرصدة</li><li>Rate Limiting</li><li>جلسات لوحة الإدارة</li></ul>
+<h4>Queue System</h4>
+<ul><li>Laravel Horizon + Redis</li><li>معالجة: إشعارات Push، إرسال البريد، معالجة طلبات الإيداع/السحب</li></ul>
+</section>
+<section class="section" id="3-كيف-يعمل-النظام؟-Business-Logic">
+<h2><span class="num">4</span> 3. كيف يعمل النظام؟ (Business Logic)</h2>
+<h3>3.1 تسجيل المستخدم وإنشاء المحفظة</h3>
+<div class="wireframe"><pre>المستخدم يسجّل عبر التطبيق → Laravel ينشئ حساباً
+                            → يُنشأ محفظة بعملتين: SYP + USD (رصيد صفر)
+                            → يُعرض للمستخدم رصيده في التطبيق</pre></div>
+<h3>3.2 الإيداع (Deposit Flow)</h3>
+<div class="wireframe"><pre>1. المستخدم يطلب إيداعاً من التطبيق (المبلغ + العملة + طريقة الإيداع)
+2. يُنشأ طلب إيداع بحالة "قيد المراجعة"
+3. المستخدم ينفّذ الإيداع خارجياً (تحويل بنكي، إيداع نقدي عند وكيل، …)
+4. يرفع إثبات الإيداع (صورة إيصال) إن لزم
+5. المشرف يراجع الطلب من لوحة Vue.js:
+   - موافقة → تحديث الرصيد + إشعار المستخدم
+   - رفض → إشعار مع السبب</pre></div>
+<p><strong>طرق الإيداع المحتملة (يُحدد مع العميل):</strong></p>
+<ul><li>تحويل بنكي مع مراجعة يدوية</li><li>إيداع عند وكيل/فرع معتمد</li><li>تكامل مع بوابة دفع (مرحلة لاحقة)</li></ul>
+<h3>3.3 التحويل الداخلي (P2P Transfer)</h3>
+<pre><code>1. المستخدم يختار مستلماً (برقم الهاتف / معرّف المحفظة / QR)
+2. يحدد المبلغ والعملة (SYP أو USD)
+3. التحقق من:
+   - كفاية الرصيد
+   - حدود التحويل اليومية/الشهرية
+   - KYC إن كان مطلوباً
+   - PIN أو 2FA للتأكيد
+4. خصم من المرسل + إضافة للمستلم (معاملة ذرية Atomic Transaction)
+5. إشعار الطرفين</code></pre>
+<h3>3.4 السحب (Withdrawal Flow)</h3>
+<div class="wireframe"><pre>1. المستخدم يطلب سحباً (المبلغ + العملة + طريقة السحب + بيانات الوجهة)
+2. التحقق من الرصيد والحدود وKYC
+3. إنشاء طلب سحب بحالة "قيد المراجعة"
+4. المشرف يراجع من لوحة التحكم:
+   - موافقة → تنفيذ السحب (تحويل بنكي / تسليم نقدي) → تحديث الحالة
+   - رفض → إرجاع الرصيد المحجوز + إشعار
+5. إشعار المستخدم عند الاكتمال</pre></div>
+<h3>3.5 نموذج المحفظة (Wallet Model)</h3>
+<h4>محفظة مركزية Ledger (موصى به)</h4>
+<ul><li>الأرصدة مخزّنة في قاعدة البيانات (دفتر محاسبي)</li><li>كل عملية تُسجَّل كقيد في <code>transactions</code> مع رصيد قبل/بعد</li><li><strong>ميزة:</strong> تحكم كامل، سرعة، لا حاجة لبلوكشين</li><li><strong>عيب:</strong> ثقة كاملة في المنصة — يتطلب أماناً ومراجعة داخلية عالية</li></ul>
+<h4>قواعد المحاسبة</h4>
+<ul><li>استخدام <strong>Database Transactions</strong> لضمان عدم فقدان أو تكرار الأموال</li><li><strong>Pessimistic Locking</strong> على صف الرصيد عند كل عملية</li><li>تسجيل كل تغيير في <code>audit_logs</code></li></ul>
+</section>
+<section class="section" id="4-التكاملات-الخارجية">
+<h2><span class="num">5</span> 4. التكاملات الخارجية</h2>
+<h3>4.1 الخدمات المطلوبة</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>الخدمة</th><th>الغرض</th><th>مزود مقترح</th></tr></thead>
+<tbody>
+<tr><td>Push Notifications</td><td>إشعارات التطبيق</td><td>Firebase Cloud Messaging</td></tr>
+<tr><td>SMTP / Email API</td><td>إشعارات البريد</td><td>SendGrid, Mailgun</td></tr>
+<tr><td>SMS Gateway</td><td>OTP و2FA</td><td>Twilio, Unifonic</td></tr>
+<tr><td>Object Storage</td><td>مستندات KYC وإيصالات الإيداع</td><td>AWS S3, DigitalOcean Spaces</td></tr>
+<tr><td>KYC Provider</td><td>التحقق من الهوية (مرحلة لاحقة)</td><td>Sumsub, Onfido</td></tr>
+</tbody></table></div>
+<h3>4.2 بوابات الدفع والبنوك (مرحلة لاحقة)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>التكامل</th><th>الوصف</th><th>الأولوية</th></tr></thead>
+<tbody>
+<tr><td>تحويل بنكي يدوي</td><td>مراجعة إدارية لكل إيداع/سحب</td><td>المرحلة الأولى</td></tr>
+<tr><td>بوابة دفع</td><td>أتمتة الإيداع الإلكتروني</td><td>لاحقاً</td></tr>
+<tr><td>ربط بنكي API</td><td>تحقق تلقائي من التحويلات</td><td>لاحقاً</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="5-الأمان-Security">
+<h2><span class="num">6</span> 5. الأمان (Security)</h2>
+<h3>5.1 متطلبات أمنية إلزامية</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>المتطلب</th><th>التفاصيل</th></tr></thead>
+<tbody>
+<tr><td>HTTPS إلزامي</td><td>TLS 1.3 على كل الاتصالات</td></tr>
+<tr><td>تشفير كلمات المرور</td><td>bcrypt / Argon2</td></tr>
+<tr><td>PIN للمعاملات</td><td>رمز سري للتحويل والسحب</td></tr>
+<tr><td>2FA</td><td>TOTP أو SMS للعمليات الحساسة</td></tr>
+<tr><td>Rate Limiting</td><td>حد أقصى لمحاولات الدخول والتحويل</td></tr>
+<tr><td>IP Whitelisting</td><td>للوحة الإدارة (اختياري)</td></tr>
+<tr><td>Audit Logs</td><td>تسجيل كل عملية حساسة</td></tr>
+<tr><td>CSRF Protection</td><td>Laravel built-in (لوحة الإدارة)</td></tr>
+<tr><td>Input Validation</td><td>على الموبايل و Backend</td></tr>
+<tr><td>Biometric Auth</td><td>بصمة / Face ID على الموبايل (اختياري)</td></tr>
+<tr><td>Session/Token Management</td><td>انتهاء صلاحية التوكنات + إبطال عند تسجيل الخروج</td></tr>
+</tbody></table></div>
+<h3>5.2 حماية الأموال</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────┐
+│         حسابات بنكية / خزينة المنصة         │
+│         (أموال المستخدمين الفعلية)          │
+└──────────────────┬──────────────────────────┘
+                   │ مطابقة يومية (Reconciliation)
+┌──────────────────▼──────────────────────────┐
+│         Ledger داخلي (قاعدة البيانات)        │
+│         أرصدة المستخدمين SYP + USD           │
+└─────────────────────────────────────────────┘</pre></div>
+<ul><li><strong>مطابقة يومية:</strong> مقارنة إجمالي أرصدة المستخدمين مع الرصيد الفعلي في الحسابات البنكية</li><li><strong>حدود سحب:</strong> يومية وشهرية قابلة للتعديل من لوحة الإدارة</li><li><strong>موافقة يدوية:</strong> للسحوبات فوق حد معين</li></ul>
+<h3>5.3 اختبارات الأمان المطلوبة</h3>
+<ul><li>Penetration Testing قبل الإطلاق</li><li>مراجعة كود (Code Review) للأجزاء الحساسة</li><li>اختبار سيناريوهات: Race Conditions, Double Spending, SQL Injection, IDOR</li></ul>
+</section>
+<section class="section" id="6-الموافقات-والامتثال-القانوني-Compliance">
+<h2><span class="num">7</span> 6. الموافقات والامتثال القانوني (Compliance)</h2>
+<h3>6.1 الموافقات المحتملة</h3>
+<blockquote><p><strong>تنبيه:</strong> المتطلبات تختلف حسب بلد التشغيل. يجب استشارة محامٍ متخصص في الخدمات المالية.</p></blockquote>
+<div class="table-wrap"><table>
+<thead><tr><th>الموافقة / المتطلب</th><th>الوصف</th><th>إلزامي؟</th></tr></thead>
+<tbody>
+<tr><td><strong>ترخيص مؤسسة مالية / محفظة إلكترونية</strong></td><td>ترخيص من الجهة الرقابية المحلية</td><td>حسب الدولة</td></tr>
+<tr><td><strong>تسجيل شركة</strong></td><td>كيان قانوني مسجّل</td><td>نعم</td></tr>
+<tr><td><strong>KYC (اعرف عميلك)</strong></td><td>التحقق من هوية المستخدم</td><td>موصى به بشدة</td></tr>
+<tr><td><strong>AML (مكافحة غسل الأموال)</strong></td><td>مراقبة المعاملات المشبوهة</td><td>موصى به بشدة</td></tr>
+<tr><td><strong>سياسة الخصوصية</strong></td><td>وثيقة قانونية</td><td>نعم</td></tr>
+<tr><td><strong>شروط الاستخدام</strong></td><td>Terms of Service</td><td>نعم</td></tr>
+</tbody></table></div>
+<h3>6.2 KYC — مستويات مقترحة</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>المستوى</th><th>المتطلبات</th><th>حدود</th></tr></thead>
+<tbody>
+<tr><td><strong>أساسي</strong></td><td>بريد + هاتف</td><td>استقبال فقط، تحويل محدود</td></tr>
+<tr><td><strong>متوسط</strong></td><td>هوية + صورة شخصية</td><td>سحب حتى X / يوم</td></tr>
+<tr><td><strong>كامل</strong></td><td>هوية + إثبات عنوان</td><td>بدون حدود</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="7-هيكل-قاعدة-البيانات-مفاهيمي">
+<h2><span class="num">8</span> 7. هيكل قاعدة البيانات (مفاهيمي)</h2>
+<h3>7.1 الجداول الرئيسية</h3>
+<div class="wireframe"><pre>users
+├── id, name, email, phone, password_hash
+├── kyc_status (pending/verified/rejected)
+├── kyc_level (basic/medium/full)
+├── pin_hash, two_factor_enabled, two_factor_secret
+├── status (active/suspended/banned)
+└── timestamps
+
+wallets
+├── id, user_id
+├── wallet_number (معرّف فريد للتحويلات)
+└── timestamps
+
+wallet_balances
+├── id, wallet_id
+├── currency (SYP/USD)
+├── balance, locked_balance (محجوز لطلبات معلّقة)
+└── updated_at
+
+transactions
+├── id, user_id, wallet_id
+├── type (deposit/withdrawal/transfer_in/transfer_out)
+├── currency (SYP/USD)
+├── amount, fee
+├── balance_before, balance_after
+├── reference_id (ربط بطلب إيداع/سحب/تحويل)
+├── status (pending/completed/failed/cancelled)
+├── description
+└── timestamps
+
+deposit_requests
+├── id, user_id, amount, currency
+├── method (bank_transfer/cash/agent)
+├── proof_image_url
+├── status (pending/approved/rejected)
+├── reviewed_by (admin_id)
+└── timestamps
+
+withdrawal_requests
+├── id, user_id, amount, currency
+├── method, destination_details (JSON)
+├── status (pending/approved/processing/completed/rejected)
+├── approved_by (admin_id)
+└── timestamps
+
+transfers
+├── id, sender_id, receiver_id
+├── amount, currency, fee
+├── status, note
+└── timestamps
+
+admin_users
+├── id, name, email, role (super_admin/support/compliance)
+└── permissions
+
+audit_logs
+├── id, user_id, action, ip_address, details
+└── created_at
+
+settings
+├── key, value (حدود التحويل، الرسوم، إعدادات النظام)</pre></div>
+</section>
+<section class="section" id="8-واجهات-API-مفاهيمية">
+<h2><span class="num">9</span> 8. واجهات API (مفاهيمية)</h2>
+<h3>8.1 API المستخدم (لتطبيق الموبايل)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/auth/register</code></td><td>تسجيل حساب جديد</td></tr>
+<tr><td>POST</td><td><code>/api/auth/login</code></td><td>تسجيل الدخول</td></tr>
+<tr><td>POST</td><td><code>/api/auth/2fa/verify</code></td><td>التحقق من 2FA</td></tr>
+<tr><td>POST</td><td><code>/api/auth/pin/set</code></td><td>تعيين PIN للمعاملات</td></tr>
+<tr><td>POST</td><td><code>/api/auth/pin/verify</code></td><td>التحقق من PIN</td></tr>
+<tr><td>GET</td><td><code>/api/wallet</code></td><td>عرض المحفظة والأرصدة (SYP + USD)</td></tr>
+<tr><td>POST</td><td><code>/api/wallet/deposit</code></td><td>طلب إيداع</td></tr>
+<tr><td>POST</td><td><code>/api/wallet/withdraw</code></td><td>طلب سحب</td></tr>
+<tr><td>POST</td><td><code>/api/wallet/transfer</code></td><td>تحويل لمستخدم آخر</td></tr>
+<tr><td>GET</td><td><code>/api/wallet/lookup/{identifier}</code></td><td>البحث عن مستلم للتحويل</td></tr>
+<tr><td>GET</td><td><code>/api/transactions</code></td><td>سجل المعاملات</td></tr>
+<tr><td>GET</td><td><code>/api/transactions/{id}</code></td><td>تفاصيل معاملة</td></tr>
+<tr><td>POST</td><td><code>/api/kyc/submit</code></td><td>رفع مستندات KYC</td></tr>
+<tr><td>GET</td><td><code>/api/profile</code></td><td>الملف الشخصي</td></tr>
+<tr><td>PUT</td><td><code>/api/profile</code></td><td>تحديث الملف الشخصي</td></tr>
+<tr><td>POST</td><td><code>/api/devices/register</code></td><td>تسجيل جهاز لـ Push Notifications</td></tr>
+</tbody></table></div>
+<h3>8.2 API الإدارة (للوحة Vue.js)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>GET</td><td><code>/api/admin/users</code></td><td>قائمة المستخدمين</td></tr>
+<tr><td>GET</td><td><code>/api/admin/users/{id}</code></td><td>تفاصيل مستخدم</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/users/{id}/status</code></td><td>تعليق/تفعيل مستخدم</td></tr>
+<tr><td>GET</td><td><code>/api/admin/deposits</code></td><td>طلبات الإيداع</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/deposits/{id}/review</code></td><td>مراجعة إيداع</td></tr>
+<tr><td>GET</td><td><code>/api/admin/withdrawals</code></td><td>طلبات السحب</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/withdrawals/{id}/approve</code></td><td>الموافقة على سحب</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/withdrawals/{id}/reject</code></td><td>رفض سحب</td></tr>
+<tr><td>GET</td><td><code>/api/admin/transactions</code></td><td>كل المعاملات</td></tr>
+<tr><td>GET</td><td><code>/api/admin/dashboard</code></td><td>إحصائيات</td></tr>
+<tr><td>GET</td><td><code>/api/admin/kyc</code></td><td>طلبات KYC</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/kyc/{id}/review</code></td><td>مراجعة KYC</td></tr>
+<tr><td>GET</td><td><code>/api/admin/settings</code></td><td>إعدادات النظام</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/settings</code></td><td>تحديث الإعدادات</td></tr>
+<tr><td>GET</td><td><code>/api/admin/reconciliation</code></td><td>تقرير المطابقة</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="9-هيكل-المشروع-Project-Structure">
+<h2><span class="num">10</span> 9. هيكل المشروع (Project Structure)</h2>
+<h3>9.1 Backend — Laravel</h3>
+<div class="wireframe"><pre>backend/
+├── app/
+│   ├── Http/Controllers/Api/
+│   │   ├── AuthController.php
+│   │   ├── WalletController.php
+│   │   ├── TransactionController.php
+│   │   ├── TransferController.php
+│   │   └── Admin/
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── Wallet.php
+│   │   ├── WalletBalance.php
+│   │   ├── Transaction.php
+│   │   ├── DepositRequest.php
+│   │   └── WithdrawalRequest.php
+│   ├── Services/
+│   │   ├── WalletService.php
+│   │   ├── TransferService.php
+│   │   ├── DepositService.php
+│   │   ├── WithdrawalService.php
+│   │   └── ReconciliationService.php
+│   ├── Jobs/
+│   │   ├── ProcessWithdrawal.php
+│   │   ├── SendPushNotification.php
+│   │   └── SendNotification.php
+│   └── Events/
+├── config/
+├── database/migrations/
+├── routes/api.php
+└── tests/</pre></div>
+<h3>9.2 تطبيق الموبايل</h3>
+<div class="wireframe"><pre>mobile/
+├── lib/ (Flutter) أو src/ (React Native)
+│   ├── screens/
+│   │   ├── auth/
+│   │   │   ├── login.dart
+│   │   │   └── register.dart
+│   │   ├── wallet/
+│   │   │   ├── dashboard.dart
+│   │   │   ├── deposit.dart
+│   │   │   ├── withdraw.dart
+│   │   │   ├── transfer.dart
+│   │   │   └── transactions.dart
+│   │   └── profile/
+│   │       ├── profile.dart
+│   │       └── kyc.dart
+│   ├── services/ (API calls)
+│   ├── models/
+│   ├── widgets/
+│   └── locales/ (عربي/إنجليزي)
+├── android/
+├── ios/
+└── pubspec.yaml (أو package.json)</pre></div>
+<h3>9.3 لوحة التحكم — Vue.js</h3>
+<div class="wireframe"><pre>admin-dashboard/
+├── src/
+│   ├── views/
+│   │   ├── auth/
+│   │   │   └── Login.vue
+│   │   ├── Dashboard.vue
+│   │   ├── Users.vue
+│   │   ├── Deposits.vue
+│   │   ├── Withdrawals.vue
+│   │   ├── Transactions.vue
+│   │   ├── KYC.vue
+│   │   ├── Reconciliation.vue
+│   │   └── Settings.vue
+│   ├── components/
+│   ├── stores/ (Pinia)
+│   ├── services/ (API calls)
+│   ├── router/
+│   └── locales/ (i18n — عربي/إنجليزي)
+├── public/
+└── package.json</pre></div>
+</section>
+<section class="section" id="10-البنية-التحتية-Infrastructure">
+<h2><span class="num">11</span> 10. البنية التحتية (Infrastructure)</h2>
+<h3>10.1 بيئات التشغيل</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>البيئة</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td><strong>Development</strong></td><td>تطوير محلي</td></tr>
+<tr><td><strong>Staging</strong></td><td>اختبار قبل الإنتاج</td></tr>
+<tr><td><strong>Production</strong></td><td>الإنتاج</td></tr>
+</tbody></table></div>
+<h3>10.2 متطلبات السيرفر (Production)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>المكون</th><th>المواصفات المقترحة</th></tr></thead>
+<tbody>
+<tr><td>Application Server</td><td>4 vCPU, 8GB RAM (Laravel)</td></tr>
+<tr><td>Database Server</td><td>2 vCPU, 4GB RAM (MySQL/Postgres)</td></tr>
+<tr><td>Redis</td><td>1 vCPU, 2GB RAM</td></tr>
+<tr><td>Queue Worker</td><td>2 vCPU, 4GB RAM</td></tr>
+<tr><td>Object Storage</td><td>لتخزين مستندات KYC</td></tr>
+<tr><td>SSL</td><td>Let's Encrypt أو CloudFlare</td></tr>
+<tr><td>Backup</td><td>نسخ يومي لقاعدة البيانات</td></tr>
+</tbody></table></div>
+<h3>10.3 نشر التطبيق</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>المنصة</th><th>القناة</th></tr></thead>
+<tbody>
+<tr><td>Android</td><td>Google Play Store</td></tr>
+<tr><td>iOS</td><td>Apple App Store</td></tr>
+<tr><td>لوحة الإدارة</td><td>استضافة ويب (Subdomain مثل admin.example.com)</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="11-الاختبار-Testing-Strategy">
+<h2><span class="num">12</span> 11. الاختبار (Testing Strategy)</h2>
+<h3>11.1 أنواع الاختبارات</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>النوع</th><th>الأداة</th><th>التغطية</th></tr></thead>
+<tbody>
+<tr><td>Unit Tests</td><td>PHPUnit (Laravel)</td><td>Services, Models</td></tr>
+<tr><td>Feature Tests</td><td>PHPUnit</td><td>API Endpoints</td></tr>
+<tr><td>Mobile Tests</td><td>Flutter Test / Jest</td><td>Screens, Widgets</td></tr>
+<tr><td>Admin Tests</td><td>Vitest + Vue Test Utils</td><td>Components</td></tr>
+<tr><td>E2E Tests</td><td>Detox / Maestro (موبايل), Cypress (إدارة)</td><td>User Flows</td></tr>
+</tbody></table></div>
+<h3>11.2 سيناريوهات اختبار حرجة</h3>
+<ol><li>تسجيل مستخدم → إنشاء محفظة → التحقق من رصيد صفر بعملتين</li><li>طلب إيداع → موافقة إدارية → تحديث الرصيد</li><li>تحويل بين مستخدمين → خصم وإضافة صحيحة</li><li>طلب سحب → موافقة → خصم الرصيد</li><li>محاولة تحويل برصيد غير كافٍ → رفض</li><li>محاولة عمليتين متزامنتين على نفس الرصيد → لا تكرار</li><li>تفعيل PIN → محاولة تحويل بدون PIN → رفض</li></ol>
+</section>
+<section class="section" id="12-المراقبة-والتنبيهات-Monitoring">
+<h2><span class="num">13</span> 12. المراقبة والتنبيهات (Monitoring)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>الأداة</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td>Laravel Telescope</td><td>تتبع الطلبات والأخطاء (Dev)</td></tr>
+<tr><td>Sentry</td><td>تتبع الأخطاء (Production)</td></tr>
+<tr><td>Laravel Horizon</td><td>مراقبة Queues</td></tr>
+<tr><td>Uptime Robot</td><td>مراقبة توفر API ولوحة الإدارة</td></tr>
+<tr><td>Custom Alerts</td><td>تنبيه عند: عدم مطابقة الأرصدة، سحب كبير، محاولة اختراق</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="13-المخاطر-التقنية-والتخفيف-منها">
+<h2><span class="num">14</span> 13. المخاطر التقنية والتخفيف منها</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>الخطر</th><th>الاحتمال</th><th>التأثير</th><th>التخفيف</th></tr></thead>
+<tbody>
+<tr><td>Race Condition على الأرصدة</td><td>متوسط</td><td>عالي</td><td>Database Locking + Transactions</td></tr>
+<tr><td>اختراق حساب مستخدم</td><td>متوسط</td><td>عالي</td><td>2FA + PIN + Rate Limiting</td></tr>
+<tr><td>عدم مطابقة الأرصدة</td><td>متوسط</td><td>كارثي</td><td>Reconciliation يومي + تنبيهات</td></tr>
+<tr><td>رفض متجر التطبيقات</td><td>منخفض</td><td>متوسط</td><td>الالتزام بسياسات Apple/Google</td></tr>
+<tr><td>تغييرات تنظيمية</td><td>متوسط</td><td>عالي</td><td>استشارة قانونية مستمرة</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="14-الحزم-والمكتبات-المقترحة">
+<h2><span class="num">15</span> 14. الحزم والمكتبات المقترحة</h2>
+<h3>Laravel (Backend)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>الحزمة</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td><code>laravel/sanctum</code></td><td>API Authentication</td></tr>
+<tr><td><code>pragmarx/google2fa-laravel</code></td><td>2FA</td></tr>
+<tr><td><code>spatie/laravel-permission</code></td><td>صلاحيات الإدارة</td></tr>
+<tr><td><code>spatie/laravel-activitylog</code></td><td>Audit Logs</td></tr>
+<tr><td><code>laravel/horizon</code></td><td>Queue Management</td></tr>
+<tr><td><code>kreait/laravel-firebase</code></td><td>Push Notifications</td></tr>
+</tbody></table></div>
+<h3>تطبيق الموبايل (Flutter)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>الحزمة</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td><code>dio</code></td><td>HTTP Client</td></tr>
+<tr><td><code>flutter_secure_storage</code></td><td>تخزين التوكن بأمان</td></tr>
+<tr><td><code>firebase_messaging</code></td><td>Push Notifications</td></tr>
+<tr><td><code>local_auth</code></td><td>بصمة / Face ID</td></tr>
+<tr><td><code>flutter_localizations</code></td><td>تعدد اللغات</td></tr>
+</tbody></table></div>
+<h3>Vue.js (لوحة التحكم)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>الحزمة</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td><code>vue@3</code></td><td>Framework</td></tr>
+<tr><td><code>vue-router@4</code></td><td>Routing</td></tr>
+<tr><td><code>pinia</code></td><td>State Management</td></tr>
+<tr><td><code>axios</code></td><td>HTTP Client</td></tr>
+<tr><td><code>vue-i18n</code></td><td>تعدد اللغات</td></tr>
+<tr><td><code>tailwindcss</code></td><td>Styling</td></tr>
+<tr><td><code>headlessui/vue</code></td><td>UI Components</td></tr>
+<tr><td><code>chart.js</code> + <code>vue-chartjs</code></td><td>رسوم بيانية</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="15-قرارات-يجب-اتخاذها-قبل-البدء">
+<h2><span class="num">16</span> 15. قرارات يجب اتخاذها قبل البدء</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>القرار</th><th>الخيارات</th><th>التوصية</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>منصة الموبايل</td><td>Flutter / React Native / Native</td><td>Flutter</td></tr>
+<tr><td>2</td><td>طرق الإيداع/السحب</td><td>يدوي / بوابة دفع / وكلاء</td><td>يدوي أولاً</td></tr>
+<tr><td>3</td><td>KYC</td><td>إلزامي / اختياري / حسب الحد</td><td>إلزامي للسحب</td></tr>
+<tr><td>4</td><td>موافقة السحب</td><td>تلقائي / يدوي / هجين</td><td>هجين (تلقائي تحت حد معين)</td></tr>
+<tr><td>5</td><td>رسوم التحويل</td><td>على المرسل / المستلم / مجاني</td><td>على المرسل</td></tr>
+<tr><td>6</td><td>اللغات</td><td>عربي / إنجليزي / كلاهما</td><td>كلاهما</td></tr>
+<tr><td>7</td><td>PIN + 2FA</td><td>إلزامي / اختياري</td><td>PIN إلزامي + 2FA للسحب</td></tr>
+<tr><td>8</td><td>مزود KYC</td><td>يدوي / Sumsub / Onfido</td><td>يدوي أولاً</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="16-ملخص">
+<h2><span class="num">17</span> 16. ملخص</h2>
+<p>هذا المشروع <strong>قابل للتنفيذ</strong> باستخدام Laravel + تطبيق موبايل + Vue.js للإدارة، ويتطلب:</p>
+<ol><li><strong>خبرة في تطوير الموبايل</strong> (Flutter أو React Native)</li><li><strong>اهتمام أمني عالي</strong> (أموال حقيقية — عملات تقليدية)</li><li><strong>استشارة قانونية</strong> قبل الإطلاق</li><li><strong>نظام محاسبي دقيق</strong> مع مطابقة يومية للأرصدة</li><li><strong>بنية تحتية موثوقة</strong> مع نسخ احتياطي ومراقبة</li></ol>
+<p>البدء بمحفظة SYP/USD مع إيداع وسحب يدوي وتحويل داخلي بين المستخدمين هو المسار الأقل تعقيداً والأسرع للإطلاق.</p>
+<p>*هذه الوثيقة مرجع تقني لفريق التطوير. أي تعديل على النطاق أو القرارات المعمارية يجب توثيقه واعتماده من أصحاب المصلحة.*</p>
+</section>
+    <footer class="doc-footer">
+      <p>هذه الوثيقة مرجع تقني لفريق التطوير. أي تعديل على النطاق أو القرارات المعمارية يجب توثيقه واعتماده من أصحاب المصلحة.</p>
+      <p style="margin-top:0.5rem;">يوليو 2026 — جميع الحقوق محفوظة</p>
+    </footer>
+  </main>
+</body>
+</html>

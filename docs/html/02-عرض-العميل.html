@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عرض مشروع محفظة الليرة السورية / الدولار</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --primary: #059669;
+  --primary-dark: #047857;
+  --primary-light: #d1fae5;
+  --accent: #0891b2;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --code-bg: #1e293b;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  direction: rtl;
+}
+
+/* Cover */
+.cover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cover .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.cover h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.cover .subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+.cover .meta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.cover .meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Layout */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* TOC */
+.toc {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  margin: -2rem auto 2rem;
+  max-width: 960px;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.toc h2 {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.toc ol {
+  columns: 2;
+  column-gap: 2rem;
+  padding-right: 1.2rem;
+}
+
+.toc li {
+  margin-bottom: 0.4rem;
+  break-inside: avoid;
+}
+
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s;
+}
+
+.toc a:hover {
+  color: var(--primary);
+}
+
+/* Sections */
+.section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section h2 .num {
+  background: var(--primary);
+  color: white;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.section h3 {
+  font-size: 1.15rem;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+  font-weight: 600;
+}
+
+.section h4 {
+  font-size: 1rem;
+  color: var(--primary-dark);
+  margin: 1.25rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.section p {
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.section ul, .section ol {
+  margin: 0.5rem 0 1rem 0;
+  padding-right: 1.5rem;
+}
+
+.section li {
+  margin-bottom: 0.35rem;
+}
+
+.section strong {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+th {
+  padding: 0.85rem 1rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Code / Diagrams */
+pre {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  direction: ltr;
+  text-align: left;
+  border: 1px solid #334155;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  background: #f1f5f9;
+  color: var(--primary-dark);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  direction: ltr;
+  display: inline-block;
+}
+
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* Blockquote */
+blockquote {
+  background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+  border-right: 4px solid var(--warning);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+  color: #92400e;
+}
+
+blockquote strong {
+  color: #78350f;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.card h4 {
+  color: var(--primary);
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.card p, .card li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Feature boxes */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.feature-box {
+  padding: 1.25rem;
+  border-radius: 10px;
+}
+
+.feature-box.yes {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.feature-box.no {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.feature-box h4 {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.feature-box.yes h4 { color: #047857; }
+.feature-box.no h4 { color: #b91c1c; }
+
+.feature-box ul {
+  padding-right: 1.2rem;
+  font-size: 0.9rem;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  margin: 1.5rem 0;
+  padding-right: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  right: 0.6rem;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--primary), var(--accent));
+  border-radius: 3px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  right: -1.65rem;
+  top: 0.4rem;
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.timeline-item h4 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Wireframe */
+.wireframe {
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 1.5rem;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  margin: 1rem 0;
+  border: 2px solid #334155;
+}
+
+/* Color swatches */
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.color-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 2px solid rgba(0,0,0,0.1);
+}
+
+/* Steps */
+.steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 12px;
+  border: 1px solid #bae6fd;
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.step {
+  background: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.step-arrow {
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+/* Phases bar */
+.phases-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.phase {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 1rem 0.75rem;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 80px;
+}
+
+.phase-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.phase-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.phase-duration {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.phase-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  font-size: 1.2rem;
+  padding: 0 0.25rem;
+}
+
+/* Footer */
+.doc-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+/* Print */
+@media print {
+  body { background: white; }
+  .cover { padding: 2rem; }
+  .toc { box-shadow: none; margin-top: 0; }
+  .section { box-shadow: none; break-inside: avoid; }
+  .toc ol { columns: 1; }
+}
+
+@media (max-width: 768px) {
+  .cover h1 { font-size: 1.75rem; }
+  .toc ol { columns: 1; }
+  .section { padding: 1.25rem; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <header class="cover">
+    <div class="cover-content">
+      <div class="badge">عرض مشروع — موجه للعميل</div>
+      <h1>عرض مشروع محفظة الليرة السورية / الدولار</h1>
+      <p class="subtitle">وثيقة موجهة للعميل</p>
+      
+      <div class="meta"><span>الإصدار: 1.1</span><span>التاريخ: يوليو 2026</span><span>الحالة: محدّث بعد اجتماع العميل</span></div>
+    </div>
+  </header>
+
+  <nav class="toc"><h2>فهرس المحتويات</h2><ol><li><a href="#وثيقة-موجهة-للعميل">1. وثيقة موجهة للعميل</a></li><li><a href="#1-ملخص-تنفيذي">2. 1. ملخص تنفيذي</a></li><li><a href="#2-وصف-المشروع">3. 2. وصف المشروع</a></li><li><a href="#3-المتطلبات-الوظيفية">4. 3. المتطلبات الوظيفية</a></li><li><a href="#4-التصاميم-المبدئية">5. 4. التصاميم المبدئية</a></li><li><a href="#5-المتطلبات-التقنية-ملخص-للعميل">6. 5. المتطلبات التقنية (ملخص للعميل)</a></li><li><a href="#6-مراحل-المشروع-والجدول-الزمني">7. 6. مراحل المشروع والجدول الزمني</a></li><li><a href="#7-المخرجات-النهائية-Deliverables">8. 7. المخرجات النهائية (Deliverables)</a></li><li><a href="#8-المتطلبات-من-العميل">9. 8. المتطلبات من العميل</a></li><li><a href="#9-الاعتبارات-القانونية-والتنظيمية">10. 9. الاعتبارات القانونية والتنظيمية</a></li><li><a href="#10-الأمان-طمأنة-العميل">11. 10. الأمان — طمأنة العميل</a></li><li><a href="#11-خطة-ما-بعد-الإطلاق-اختيارية">12. 11. خطة ما بعد الإطلاق (اختيارية)</a></li><li><a href="#12-آلية-التواصل-والمتابعة">13. 12. آلية التواصل والمتابعة</a></li><li><a href="#13-الشروط-والأحكام">14. 13. الشروط والأحكام</a></li><li><a href="#14-الخطوات-التالية">15. 14. الخطوات التالية</a></li></ol></nav>
+
+  <main class="container">
+    <section class="section" id="وثيقة-موجهة-للعميل">
+<h2><span class="num">1</span> وثيقة موجهة للعميل</h2>
+<p><strong>الإصدار:</strong> 1.1</p>
+<p><strong>التاريخ:</strong> يوليو 2026</p>
+<p><strong>الحالة:</strong> محدّث بعد اجتماع العميل</p>
+</section>
+<section class="section" id="1-ملخص-تنفيذي">
+<h2><span class="num">2</span> 1. ملخص تنفيذي</h2>
+<p>نقترح بناء <strong>تطبيق موبايل لمحفظة مالية</strong> تدعم <strong>الليرة السورية (SYP)</strong> و<strong>الدولار الأمريكي (USD)</strong>، يتيح للمستخدمين إدارة أرصدتهم وإرسال واستقبال الأموال بشكل آمن وسهل، مع <strong>لوحة تحكم إدارية ويب</strong> (Vue.js) لإدارة المنصة.</p>
+<h3>ما الذي ستحصل عليه؟</h3><div class="feature-grid"><div class="feature-box yes"><h4>✅ ضمن نطاق المشروع</h4><ul><li><strong>تطبيق موبايل</strong> (iOS + Android) للمستخدمين</li><li><strong>لوحة تحكم إدارية</strong> ويب كاملة (Vue.js)</li><li>محفظة بالليرة السورية والدولار</li><li>نظام تسجيل وتحقق من المستخدمين (KYC)</li><li>تحويلات بين المستخدمين</li><li>إيداع وسحب مع مراجعة إدارية</li><li>سجل معاملات تفصيلي</li><li>إشعارات فورية (Push + بريد)</li><li>دعم اللغة العربية والإنجليزية</li></ul></div><div class="feature-box no"><h4>❌ خارج نطاق المشروع</h4><ul><li><strong>عملات رقمية</strong> (USDT, Bitcoin, Ethereum, …) — غير مشمول حالياً</li><li>موقع ويب للمستخدمين النهائيين</li><li>تداول أو صرف بين العملات</li><li>شراء عملات ببطاقة ائتمان (يمكن إضافته لاحقاً)</li></ul></div></div>
+</section>
+<section class="section" id="2-وصف-المشروع">
+<h2><span class="num">3</span> 2. وصف المشروع</h2>
+<h3>2.1 الرؤية</h3>
+<p>توفير محفظة مالية بسيطة وآمنة بالليرة السورية والدولار تمكّن الأفراد والشركات من إدارة أموالهم وإجراء التحويلات بسهولة عبر تطبيق موبايل حديث.</p>
+<h3>2.2 الجمهور المستهدف</h3>
+<ul><li>أفراد يحتاجون محفظة لإدارة أموالهم بالليرة والدولار</li><li>شركات صغيرة ومتوسطة تتعامل بالعملتين</li><li>مستقلون وعمال عن بُعد يستلمون مدفوعاتهم</li></ul>
+<h3>2.3 القيمة المقدمة</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>للمستخدم (تطبيق الموبايل)</th><th>للإدارة (لوحة Vue.js)</th></tr></thead>
+<tbody>
+<tr><td>محفظة شخصية فورية (SYP + USD)</td><td>إدارة كاملة للمستخدمين</td></tr>
+<tr><td>عرض الرصيد بالعملتين</td><td>مراقبة كل المعاملات</td></tr>
+<tr><td>تحويل لمستخدمين آخرين</td><td>الموافقة على الإيداع والسحب</td></tr>
+<tr><td>طلب إيداع وسحب</td><td>تقارير وإحصائيات</td></tr>
+<tr><td>سجل معاملات شفاف</td><td>إدارة KYC</td></tr>
+<tr><td>أمان عبر PIN و2FA</td><td>إعدادات مرنة</td></tr>
+<tr><td>واجهة عربية سهلة</td><td>مطابقة الأرصدة</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="3-المتطلبات-الوظيفية">
+<h2><span class="num">4</span> 3. المتطلبات الوظيفية</h2>
+<h3>3.1 للمستخدم النهائي (تطبيق الموبايل)</h3>
+<h4>أ. التسجيل والدخول</h4>
+<ul><li>إنشاء حساب بالبريد الإلكتروني أو رقم الهاتف وكلمة المرور</li><li>تسجيل الدخول الآمن</li><li>استعادة كلمة المرور</li><li>تفعيل المصادقة الثنائية (2FA) — Google Authenticator</li><li>تسجيل الدخول بالبصمة / Face ID (اختياري)</li><li>تعيين PIN للمعاملات المالية</li></ul>
+<h4>ب. المحفظة</h4>
+<ul><li>عرض الرصيد الحالي <strong>بالليرة السورية</strong></li><li>عرض الرصيد الحالي <strong>بالدولار الأمريكي</strong></li><li>التبديل بين عرض العملتين</li><li>عرض رقم المحفظة / معرّف التحويل</li><li>QR Code للتحويل السريع لمستخدم آخر</li></ul>
+<h4>ج. الإيداع (استقبال الأموال)</h4>
+<ul><li>طلب إيداع (المبلغ + العملة + طريقة الإيداع)</li><li>رفع إثبات الإيداع (صورة إيصال) عند الحاجة</li><li>متابعة حالة الطلب (قيد المراجعة / موافق / مرفوض)</li><li>إشعار فوري (Push + بريد) عند الموافقة</li><li>تحديث الرصيد تلقائياً بعد الموافقة</li></ul>
+<h4>د. التحويل (إرسال لمستخدم آخر)</h4>
+<ul><li>البحث عن مستلم (رقم هاتف / معرّف محفظة / QR)</li><li>إدخال المبلغ واختيار العملة (SYP أو USD)</li><li>عرض الرسوم قبل التأكيد</li><li>تأكيد العملية عبر PIN</li><li>إشعار عند اكتمال التحويل</li><li>إشعار للمستلم فوراً</li></ul>
+<h4>هـ. السحب</h4>
+<ul><li>طلب سحب (المبلغ + العملة + طريقة السحب)</li><li>إدخال بيانات الوجهة (حساب بنكي / تفاصيل أخرى)</li><li>تأكيد عبر PIN و2FA</li><li>متابعة حالة الطلب</li><li>إشعار عند اكتمال السحب</li></ul>
+<h4>و. سجل المعاملات</h4>
+<ul><li>قائمة بكل المعاملات (إيداع / سحب / تحويل)</li><li>فلترة حسب: النوع، العملة، التاريخ، الحالة</li><li>تفاصيل كل معاملة (المبلغ، الطرف الآخر، التاريخ، الحالة)</li></ul>
+<h4>ز. الملف الشخصي وKYC</h4>
+<ul><li>تعديل البيانات الشخصية</li><li>رفع مستندات التحقق من الهوية (KYC)</li><li>عرض حالة التحقق</li><li>تغيير كلمة المرور وPIN</li><li>إدارة 2FA</li></ul>
+<h3>3.2 لوحة التحكم الإدارية (Vue.js — ويب)</h3>
+<h4>أ. لوحة المعلومات (Dashboard)</h4>
+<ul><li>إجمالي المستخدمين (نشط / معلّق)</li><li>إجمالي الأرصدة (SYP + USD)</li><li>معاملات اليوم (إيداع / سحب / تحويل)</li><li>طلبات إيداع وسحب قيد الانتظار</li><li>طلبات KYC قيد المراجعة</li><li>رسم بياني للمعاملات (آخر 30 يوم)</li></ul>
+<h4>ب. إدارة المستخدمين</h4>
+<ul><li>قائمة المستخدمين مع بحث وفلترة</li><li>عرض تفاصيل كل مستخدم (البيانات، الأرصدة)</li><li>تعليق / تفعيل حساب</li><li>عرض سجل نشاط المستخدم</li></ul>
+<h4>ج. إدارة المعاملات</h4>
+<ul><li>قائمة بكل المعاملات في المنصة</li><li>فلترة متقدمة (مستخدم، نوع، عملة، تاريخ، حالة، مبلغ)</li><li>عرض تفاصيل المعاملة</li><li>تصدير التقارير (Excel / CSV)</li></ul>
+<h4>د. إدارة طلبات الإيداع</h4>
+<ul><li>قائمة طلبات الإيداع (قيد الانتظار / موافق / مرفوض)</li><li>عرض إثبات الإيداع المرفوع</li><li>الموافقة أو الرفض مع سبب</li><li>سجل قرارات المراجعة</li></ul>
+<h4>هـ. إدارة طلبات السحب</h4>
+<ul><li>قائمة طلبات السحب (قيد الانتظار / موافق / مرفوض)</li><li>الموافقة أو الرفض مع سبب</li><li>إعداد سحب تلقائي تحت حد معين</li><li>سجل قرارات الموافقة</li></ul>
+<h4>و. إدارة KYC</h4>
+<ul><li>قائمة طلبات التحقق</li><li>عرض المستندات المرفوعة</li><li>قبول / رفض مع ملاحظات</li><li>تحديد مستوى التحقق</li></ul>
+<h4>ز. الإعدادات</h4>
+<ul><li>حدود التحويل والسحب (يومي / شهري)</li><li>رسوم التحويل والسحب</li><li>إعدادات الإشعارات</li><li>إدارة حسابات المشرفين وصلاحياتهم</li></ul>
+<h4>ح. سجل التدقيق ومطابقة الأرصدة</h4>
+<ul><li>تسجيل كل العمليات الإدارية</li><li>تقرير مطابقة: إجمالي أرصدة المستخدمين مقابل الرصيد الفعلي</li></ul>
+</section>
+<section class="section" id="4-التصاميم-المبدئية">
+<h2><span class="num">5</span> 4. التصاميم المبدئية</h2>
+<h3>4.1 تطبيق الموبايل — الشاشة الرئيسية</h3>
+<div class="wireframe"><pre>┌─────────────────────────┐
+│  ≡        محفظتي    🔔  │
+├─────────────────────────┤
+│                         │
+│  مرحباً، أحمد 👋         │
+│                         │
+│  ┌───────────────────┐  │
+│  │  🇸🇾 الليرة السورية │  │
+│  │                   │  │
+│  │   1,250,000 SYP   │  │
+│  │                   │  │
+│  └───────────────────┘  │
+│                         │
+│  ┌───────────────────┐  │
+│  │  🇺🇸 الدولار       │  │
+│  │                   │  │
+│  │     $500.00       │  │
+│  │                   │  │
+│  └───────────────────┘  │
+│                         │
+│  ┌─────┐ ┌─────┐ ┌─────┐│
+│  │ 📥  │ │ 📤  │ │ 🔄  ││
+│  │إيداع│ │سحب  │ │تحويل││
+│  └─────┘ └─────┘ └─────┘│
+│                         │
+│  آخر المعاملات           │
+│  ┌───────────────────┐  │
+│  │ 📥 إيداع  +50K SYP│  │
+│  │    12 يوليو  ✅   │  │
+│  │ 🔄 تحويل  -$100   │  │
+│  │    10 يوليو  ✅   │  │
+│  │         [عرض الكل]│  │
+│  └───────────────────┘  │
+│                         │
+├─────────────────────────┤
+│ 🏠    💰    📋    👤    │
+│ الرئيسية محفظة سجل  حسابي│
+└─────────────────────────┘</pre></div>
+<h3>4.2 تطبيق الموبايل — شاشة التحويل</h3>
+<div class="wireframe"><pre>┌─────────────────────────┐
+│  ← رجوع     تحويل أموال  │
+├─────────────────────────┤
+│                         │
+│  العملة:                │
+│  [🇸🇾 SYP]  [🇺🇸 USD]    │
+│                         │
+│  المستلم:               │
+│  ┌───────────────────┐  │
+│  │ 🔍 رقم هاتف أو QR  │  │
+│  └───────────────────┘  │
+│                         │
+│  المبلغ:                │
+│  ┌───────────────────┐  │
+│  │ 0                 │  │
+│  └───────────────────┘  │
+│  الرصيد: 1,250,000 SYP  │
+│                         │
+│  رسوم التحويل: 0 SYP    │
+│                         │
+│  ┌───────────────────┐  │
+│  │    [تحويل الآن]    │  │
+│  └───────────────────┘  │
+│                         │
+└─────────────────────────┘</pre></div>
+<h3>4.3 تطبيق الموبايل — شاشة الإيداع</h3>
+<div class="wireframe"><pre>┌─────────────────────────┐
+│  ← رجوع       إيداع      │
+├─────────────────────────┤
+│                         │
+│  العملة: [SYP ▼]        │
+│                         │
+│  المبلغ:                │
+│  ┌───────────────────┐  │
+│  │ 500,000           │  │
+│  └───────────────────┘  │
+│                         │
+│  طريقة الإيداع:         │
+│  ○ تحويل بنكي           │
+│  ○ إيداع عند وكيل       │
+│                         │
+│  إثبات الإيداع:         │
+│  ┌───────────────────┐  │
+│  │  📷 رفع صورة إيصال │  │
+│  └───────────────────┘  │
+│                         │
+│  ┌───────────────────┐  │
+│  │   [إرسال الطلب]    │  │
+│  └───────────────────┘  │
+│                         │
+│  ⏳ الطلب يُراجع خلال    │
+│     24 ساعة عمل          │
+│                         │
+└─────────────────────────┘</pre></div>
+<h3>4.4 لوحة التحكم الإدارية — Dashboard (Vue.js)</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│  [Logo] Admin    📊 لوحة المعلومات | 👥 المستخدمين | 💰 المعاملات | 📥 الإيداع | 📤 السحوبات | ✅ KYC | ⚙️  [🔔] [👤 Admin]  │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐       │
+│  │ 👥 1,250 │ │ 🇸🇾 2.5B │ │ 🇺🇸 1.2M │ │ ⏳ 25    │       │
+│  │ مستخدم   │ │ SYP      │ │ USD      │ │ طلب معلّق│       │
+│  │ نشط      │ │ إجمالي   │ │ إجمالي   │ │          │       │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────┘       │
+│                                                             │
+│  ┌─────────────────────────────┐ ┌────────────────────┐   │
+│  │  📈 المعاملات (30 يوم)      │ │ ⚠️ يحتاج انتباهك  │   │
+│  │  [رسم بياني خطي]            │ │                    │   │
+│  │                             │ │ • 12 سحب معلّق     │   │
+│  │                             │ │ • 8 إيداع جديد     │   │
+│  │                             │ │ • 5 KYC جديد       │   │
+│  └─────────────────────────────┘ └────────────────────┘   │
+│                                                             │
+│  آخر المعاملات                                              │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │ المستخدم  │ النوع  │ المبلغ       │ الحالة  │ التاريخ  │  │
+│  │ أحمد      │ إيداع  │ +500K SYP    │ ✅      │ 12/07   │  │
+│  │ سارة      │ تحويل  │ -$200 USD    │ ✅      │ 12/07   │  │
+│  │ محمد      │ سحب    │ -100K SYP    │ ⏳      │ 11/07   │  │
+│  └──────────────────────────────────────────────────────┘  │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h3>4.5 لوحة التحكم — إدارة طلبات الإيداع</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│  إدارة طلبات الإيداع                  [فلتر: الكل ▼] [بحث]  │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │ # │ المستخدم │ المبلغ      │ العملة │ الحالة │ إجراء  │  │
+│  │ 1 │ أحمد     │ 500,000     │ SYP    │ ⏳     │ [✅][❌]│  │
+│  │ 2 │ سارة     │ $1,000      │ USD    │ ⏳     │ [✅][❌]│  │
+│  │ 3 │ خالد     │ 200,000     │ SYP    │ ✅     │ —      │  │
+│  └──────────────────────────────────────────────────────┘  │
+│                                                             │
+│  عند الضغط على ✅:                                          │
+│  ┌─────────────────────────────────┐                       │
+│  │ تأكيد الموافقة على الإيداع       │                       │
+│  │ المبلغ: 500,000 SYP            │                       │
+│  │ [عرض إثبات الإيداع 📷]          │                       │
+│  │ [تأكيد الموافقة]  [إلغاء]      │                       │
+│  └─────────────────────────────────┘                       │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h3>4.6 الألوان والهوية البصرية المقترحة</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>العنصر</th><th>اللون</th><th>الاستخدام</th></tr></thead>
+<tbody>
+<tr><td>اللون الأساسي</td><td><code>#2563EB</code> (أزرق)</td><td>أزرار، روابط، عناوين</td></tr>
+<tr><td>اللون الثانوي</td><td><code>#10B981</code> (أخضر)</td><td>نجاح، إيداع، رصيد</td></tr>
+<tr><td>لون التحذير</td><td><code>#F59E0B</code> (برتقالي)</td><td>انتظار، تنبيهات</td></tr>
+<tr><td>لون الخطر</td><td><code>#EF4444</code> (أحمر)</td><td>أخطاء، سحب، رفض</td></tr>
+<tr><td>الخلفية</td><td><code>#F8FAFC</code> (رمادي فاتح)</td><td>خلفية الصفحات</td></tr>
+<tr><td>النص</td><td><code>#1E293B</code> (رمادي داكن)</td><td>النصوص الرئيسية</td></tr>
+<tr><td>البطاقات</td><td><code>#FFFFFF</code></td><td>بطاقات المحتوى</td></tr>
+</tbody></table></div>
+<blockquote><p><strong>ملاحظة:</strong> الألوان قابلة للتعديل حسب هوية العميل التجارية.</p></blockquote>
+</section>
+<section class="section" id="5-المتطلبات-التقنية-ملخص-للعميل">
+<h2><span class="num">6</span> 5. المتطلبات التقنية (ملخص للعميل)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>البند</th><th>التفاصيل</th></tr></thead>
+<tbody>
+<tr><td>تطبيق المستخدم</td><td><strong>موبايل</strong> (iOS + Android)</td></tr>
+<tr><td>لوحة الإدارة</td><td><strong>Vue.js</strong> — موقع ويب للمشرفين فقط</td></tr>
+<tr><td>تقنية الخادم</td><td>Laravel — آمن وموثوق</td></tr>
+<tr><td>قاعدة البيانات</td><td>MySQL</td></tr>
+<tr><td>الاستضافة</td><td>سحابة (Cloud Server)</td></tr>
+<tr><td>العملات المدعومة</td><td>الليرة السورية (SYP) + الدولار (USD)</td></tr>
+<tr><td>عملات رقمية</td><td><strong>غير مشمولة</strong> حالياً</td></tr>
+<tr><td>الأمان</td><td>HTTPS + تشفير + PIN + 2FA</td></tr>
+<tr><td>اللغات</td><td>العربية + الإنجليزية</td></tr>
+<tr><td>الإشعارات</td><td>Push Notifications + بريد إلكتروني</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="6-مراحل-المشروع-والجدول-الزمني">
+<h2><span class="num">7</span> 6. مراحل المشروع والجدول الزمني</h2>
+<h3>6.1 نظرة عامة على المراحل</h3>
+<div class="phases-bar">
+  <div class="phase" style="flex:2"><span class="phase-num">1</span><span class="phase-name">التخطيط</span><span class="phase-duration">أسبوعان</span></div>
+  <div class="phase-arrow">←</div>
+  <div class="phase" style="flex:2"><span class="phase-num">2</span><span class="phase-name">التصميم</span><span class="phase-duration">أسبوعان</span></div>
+  <div class="phase-arrow">←</div>
+  <div class="phase" style="flex:8"><span class="phase-num">3</span><span class="phase-name">التطوير</span><span class="phase-duration">8 أسابيع</span></div>
+  <div class="phase-arrow">←</div>
+  <div class="phase" style="flex:2"><span class="phase-num">4</span><span class="phase-name">الاختبار</span><span class="phase-duration">أسبوعان</span></div>
+  <div class="phase-arrow">←</div>
+  <div class="phase" style="flex:1"><span class="phase-num">5</span><span class="phase-name">الإطلاق</span><span class="phase-duration">أسبوع</span></div>
+</div>
+<p style="text-align:center;margin:1rem 0;font-weight:600;color:var(--primary);">المدة الإجمالية: 14-15 أسبوع (3.5 شهر تقريباً)</p>
+
+<div class="wireframe"><pre>المرحلة 1          المرحلة 2          المرحلة 3          المرحلة 4          المرحلة 5
+ التخطيط      →    التصميم       →    التطوير       →    الاختبار      →    الإطلاق
+ (أسبوعان)         (3 أسابيع)        (10 أسابيع)       (أسبوعان)         (أسبوع واحد)
+                                                                         
+◄─────────────────────────── 18 أسبوع (4.5 شهر) ──────────────────────────►</pre></div>
+<h3>6.2 تفاصيل كل مرحلة</h3>
+<h4>المرحلة 1: التخطيط والتحليل (أسبوعان)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>تحليل المتطلبات التفصيلي</td><td>وثيقة المتطلبات المعتمدة</td></tr>
+<tr><td>1</td><td>دراسة الجوانب القانونية والتنظيمية</td><td>تقرير الامتثال</td></tr>
+<tr><td>2</td><td>تحديد طرق الإيداع/السحب والسياسات</td><td>وثيقة القرارات التقنية</td></tr>
+<tr><td>2</td><td>إعداد بيئة التطوير</td><td>بيئة Dev + Staging جاهزة</td></tr>
+</tbody></table></div>
+<p><strong>نقطة مراجعة:</strong> اعتماد المتطلبات والقرارات قبل الانتقال للتصميم.</p>
+<h4>المرحلة 2: التصميم (3 أسابيع)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>تصميم واجهات تطبيق الموبايل (UI/UX)</td><td>تصاميم Figma للتطبيق</td></tr>
+<tr><td>4</td><td>تصميم لوحة التحكم الإدارية</td><td>تصاميم Figma للوحة الإدارة</td></tr>
+<tr><td>5</td><td>مراجعة التصاميم مع العميل</td><td>تصاميم معتمدة</td></tr>
+<tr><td>5</td><td>تصميم قاعدة البيانات</td><td>مخطط قاعدة البيانات</td></tr>
+</tbody></table></div>
+<p><strong>نقطة مراجعة:</strong> اعتماد التصاميم قبل بدء التطوير.</p>
+<h4>المرحلة 3: التطوير (10 أسابيع)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>تطوير نظام التسجيل والدخول + PIN + 2FA</td><td>نظام مصادقة كامل</td></tr>
+<tr><td>6-7</td><td>تطوير نظام المحفظة (أرصدة SYP/USD)</td><td>محفظة تعمل</td></tr>
+<tr><td>7-8</td><td>تطوير الإيداع (طلب + مراجعة إدارية)</td><td>إيداع يعمل</td></tr>
+<tr><td>8-9</td><td>تطوير التحويل بين المستخدمين</td><td>تحويل P2P يعمل</td></tr>
+<tr><td>9-10</td><td>تطوير السحب (طلب + موافقة)</td><td>سحب يعمل</td></tr>
+<tr><td>10-11</td><td>تطوير سجل المعاملات والإشعارات</td><td>سجل + Push Notifications</td></tr>
+<tr><td>11-12</td><td>تطوير لوحة التحكم الإدارية (Vue.js)</td><td>لوحة إدارة كاملة</td></tr>
+<tr><td>12-13</td><td>تطوير KYC + الإعدادات + المطابقة</td><td>أنظمة إدارية</td></tr>
+<tr><td>13-15</td><td>التكامل والاختبار الداخلي</td><td>نظام متكامل</td></tr>
+</tbody></table></div>
+<p><strong>نقاط مراجعة:</strong> عرض تقدم أسبوعي + عرض نسخة تجريبية في الأسبوع 12.</p>
+<h4>المرحلة 4: الاختبار وضمان الجودة (أسبوعان)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>16</td><td>اختبار وظيفي شامل (UAT) على الموبايل والإدارة</td><td>تقرير الأخطاء</td></tr>
+<tr><td>16</td><td>اختبار الأمان</td><td>تقرير الأمان</td></tr>
+<tr><td>17</td><td>اختبار سيناريوهات مالية (تحويلات، أرصدة)</td><td>تأكيد دقة المحاسبة</td></tr>
+<tr><td>17</td><td>إصلاح الأخطاء + اختبار الأداء</td><td>نظام مستقر</td></tr>
+</tbody></table></div>
+<p><strong>نقطة مراجعة:</strong> موافقة العميل على النسخة النهائية.</p>
+<h4>المرحلة 5: الإطلاق والتسليم (أسبوع واحد)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>18</td><td>نشر API ولوحة الإدارة على سيرفر الإنتاج</td><td>نظام حي</td></tr>
+<tr><td>18</td><td>رفع التطبيق على App Store و Google Play</td><td>تطبيق متاح للتحميل</td></tr>
+<tr><td>18</td><td>تسليم الوثائق الفنية</td><td>دليل التشغيل</td></tr>
+<tr><td>18</td><td>تدريب فريق الإدارة</td><td>جلسة تدريب مسجّلة</td></tr>
+<tr><td>18</td><td>فترة ضمان (30 يوم)</td><td>دعم فني مجاني</td></tr>
+</tbody></table></div>
+<h3>6.3 الجدول الزمني المرئي</h3>
+<div class="wireframe"><pre>        شهر 1              شهر 2              شهر 3              شهر 4              شهر 4.5
+   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐   ┌──────────┐
+   │ ▓▓ التخطيط   │   │ ▓▓▓▓▓▓▓▓    │   │ ▓▓▓▓▓▓▓▓    │   │ ▓▓▓▓▓▓    │   │ ▓▓ ▓    │
+   │ ▓▓ التصميم   │   │  التطوير    │   │  التطوير    │   │  التطوير  │   │اختبار إطلاق│
+   └──────────────┘   └──────────────┘   └──────────────┘   └──────────────┘   └──────────┘
+    أ 2  3  4  5         6  7  8  9        10 11 12 13       14 15 16 17       18</pre></div>
+<p><strong>المدة الإجمالية: 18 أسبوع (4.5 شهر تقريباً)</strong></p>
+</section>
+<section class="section" id="7-المخرجات-النهائية-Deliverables">
+<h2><span class="num">8</span> 7. المخرجات النهائية (Deliverables)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>المخرج</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>تطبيق موبايل (iOS + Android)</td><td>واجهة كاملة للمستخدمين</td></tr>
+<tr><td>2</td><td>لوحة تحكم إدارية (Vue.js)</td><td>إدارة شاملة للمنصة</td></tr>
+<tr><td>3</td><td>API Backend</td><td>خادم Laravel مع API كامل</td></tr>
+<tr><td>4</td><td>قاعدة بيانات</td><td>مهيّأة ومُحسَّنة</td></tr>
+<tr><td>5</td><td>كود المصدر</td><td>مستودع Git كامل</td></tr>
+<tr><td>6</td><td>دليل التشغيل</td><td>وثيقة تشغيل وصيانة</td></tr>
+<tr><td>7</td><td>دليل المستخدم</td><td>شرح استخدام التطبيق</td></tr>
+<tr><td>8</td><td>جلسة تدريب</td><td>تدريب فريق الإدارة على لوحة التحكم</td></tr>
+<tr><td>9</td><td>فترة ضمان</td><td>30 يوم دعم فني مجاني</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="8-المتطلبات-من-العميل">
+<h2><span class="num">9</span> 8. المتطلبات من العميل</h2>
+<p>لكي يسير المشروع بسلاسة، نحتاج من العميل:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>المتطلب</th><th>التفاصيل</th><th>الموعد</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>هوية بصرية</td><td>شعار، ألوان (إن وُجدت)</td><td>قبل التصميم</td></tr>
+<tr><td>2</td><td>اسم التطبيق</td><td>الاسم التجاري للمحفظة</td><td>قبل التصميم</td></tr>
+<tr><td>3</td><td>حسابات المتاجر</td><td>Apple Developer + Google Play Console</td><td>قبل الإطلاق</td></tr>
+<tr><td>4</td><td>استضافة</td><td>سيرفر سحابي (يمكننا المساعدة)</td><td>قبل الإطلاق</td></tr>
+<tr><td>5</td><td>بريد إلكتروني</td><td>لإرسال إشعارات المستخدمين</td><td>قبل التطوير</td></tr>
+<tr><td>6</td><td>قرارات سياسية</td><td>حدود التحويل، الرسوم، KYC، طرق الإيداع/السحب</td><td>قبل التطوير</td></tr>
+<tr><td>7</td><td>استشارة قانونية</td><td>التراخيص المطلوبة في بلد التشغيل</td><td>قبل الإطلاق</td></tr>
+<tr><td>8</td><td>موافقة على التصاميم</td><td>مراجعة واعتماد التصاميم</td><td>أسبوع 5</td></tr>
+<tr><td>9</td><td>اختبار قبول (UAT)</td><td>تجربة التطبيق والموافقة</td><td>أسبوع 16-17</td></tr>
+<tr><td>10</td><td>حسابات بنكية</td><td>حسابات المنصة للإيداع والسحب</td><td>قبل الإطلاق</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="9-الاعتبارات-القانونية-والتنظيمية">
+<h2><span class="num">10</span> 9. الاعتبارات القانونية والتنظيمية</h2>
+<blockquote><p><strong>تنبيه مهم:</strong> التعامل بالأموال يخضع لقوانين وتنظيمات تختلف من دولة لأخرى.</p></blockquote>
+<h3>ما يجب على العميل التحقق منه:</h3>
+<ol><li><strong>الترخيص:</strong> هل تحتاج المنصة ترخيصاً كمؤسسة مالية أو محفظة إلكترونية؟</li><li><strong>KYC/AML:</strong> هل يُلزم التحقق من هوية المستخدمين قانونياً؟</li><li><strong>الضرائب:</strong> ما هي الالتزامات الضريبية المترتبة؟</li><li><strong>حماية البيانات:</strong> الالتزام بقوانين حماية البيانات المحلية</li><li><strong>شروط الاستخدام:</strong> صياغة قانونية لشروط الاستخدام وسياسة الخصوصية</li></ol>
+<p><strong>نوصي بشدة بالاستعانة بمحامٍ متخصص في الخدمات المالية قبل الإطلاق.</strong></p>
+</section>
+<section class="section" id="10-الأمان-طمأنة-العميل">
+<h2><span class="num">11</span> 10. الأمان — طمأنة العميل</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>الإجراء</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>🔒 تشفير SSL</td><td>كل الاتصالات مشفّرة</td></tr>
+<tr><td>🔑 PIN للمعاملات</td><td>رمز سري لكل عملية مالية</td></tr>
+<tr><td>📱 مصادقة ثنائية</td><td>2FA للعمليات الحساسة</td></tr>
+<tr><td>👆 بصمة / Face ID</td><td>تسجيل دخول سريع وآمن</td></tr>
+<tr><td>🛡️ حماية من الاختراق</td><td>Rate Limiting + CSRF + SQL Injection Protection</td></tr>
+<tr><td>📋 سجل تدقيق</td><td>تتبع كل العملية في المنصة</td></tr>
+<tr><td>🔄 مطابقة يومية</td><td>مقارنة أرصدة المستخدمين مع الحسابات البنكية</td></tr>
+<tr><td>💾 نسخ احتياطي</td><td>نسخ يومي لقاعدة البيانات</td></tr>
+<tr><td>👁️ مراقبة 24/7</td><td>تنبيهات فورية عند أي نشاط مشبوه</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="11-خطة-ما-بعد-الإطلاق-اختيارية">
+<h2><span class="num">12</span> 11. خطة ما بعد الإطلاق (اختيارية)</h2>
+<p>بعد إطلاق المرحلة الأولى، يمكن التوسع بـ:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>المرحلة المستقبلية</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>عملات رقمية</td><td>USDT أو غيرها (إن رغب العميل لاحقاً)</td></tr>
+<tr><td>بوابة دفع</td><td>أتمتة الإيداع الإلكتروني</td></tr>
+<tr><td>عملات إضافية</td><td>يورو، ليرة تركية، …</td></tr>
+<tr><td>صرف بين العملات</td><td>تحويل SYP ↔ USD داخل التطبيق</td></tr>
+<tr><td>KYC آلي</td><td>تكامل مع Sumsub أو Onfido</td></tr>
+<tr><td>API للشركات</td><td>تمكين الشركات من الربط برمجياً</td></tr>
+<tr><td>إشعارات SMS</td><td>إشعارات عبر الرسائل النصية</td></tr>
+<tr><td>موقع ويب للمستخدمين</td><td>نسخة ويب بجانب التطبيق</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="12-آلية-التواصل-والمتابعة">
+<h2><span class="num">13</span> 12. آلية التواصل والمتابعة</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>البند</th><th>التفاصيل</th></tr></thead>
+<tbody>
+<tr><td>اجتماع أسبوعي</td><td>مراجعة التقدم كل أسبوع (30 دقيقة)</td></tr>
+<tr><td>تقرير أسبوعي</td><td>ملخص مكتوب بالإنجازات والخطة</td></tr>
+<tr><td>قناة تواصل</td><td>WhatsApp / Slack / Email</td></tr>
+<tr><td>عرض تجريبي</td><td>نسخة تجريبية (TestFlight / APK) في منتصف التطوير</td></tr>
+<tr><td>نقاط مراجعة</td><td>اعتماد رسمي في نهاية كل مرحلة</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="13-الشروط-والأحكام">
+<h2><span class="num">14</span> 13. الشروط والأحكام</h2>
+<ol><li>الجدول الزمني يبدأ من تاريخ اعتماد العقد وتسليم المتطلبات</li><li>أي تعديل على المتطلبات بعد الاعتماد قد يؤثر على الجدول</li><li>فترة الضمان 30 يوماً من تاريخ الإطلاق</li><li>الكود المصدر يُسلَّم للعميل بعد السداد الكامل</li><li>مسؤولية الامتثال القانوني تقع على العميل</li><li>تكاليف الاستضافة والخدمات الخارجية (بريد، SMS، حسابات المتاجر) على العميل</li></ol>
+</section>
+<section class="section" id="14-الخطوات-التالية">
+<h2><span class="num">15</span> 14. الخطوات التالية</h2>
+<div class="steps">
+  <div class="step-row">
+    <div class="step">① مراجعة العرض</div>
+    <span class="step-arrow">↓</span>
+    <div class="step">② اعتماد النطاق والجدول</div>
+    <span class="step-arrow">↓</span>
+    <div class="step">③ توقيع العقد</div>
+    <span class="step-arrow">↓</span>
+    <div class="step">④ تسليم المتطلبات</div>
+    <span class="step-arrow">↓</span>
+    <div class="step">⑤ انطلاقة المشروع 🚀</div>
+  </div>
+</div>
+
+<p><strong>للاستفسارات والمناقشة، نحن جاهزون للإجابة على أي سؤال.</strong></p>
+<p>*هذا العرض محدّث بناءً على اجتماع العميل — تطبيق موبايل + محفظة SYP/USD + لوحة تحكم Vue.js.*</p>
+</section>
+    <footer class="doc-footer">
+      <p>هذا العرض أولي وقابل للتعديل بناءً على متطلبات العميل المحددة وميزانيته.</p>
+      <p style="margin-top:0.5rem;">يوليو 2026 — جميع الحقوق محفوظة</p>
+    </footer>
+  </main>
+</body>
+</html>
