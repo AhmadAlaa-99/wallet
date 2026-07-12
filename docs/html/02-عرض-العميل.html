@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عرض مشروع محفظة USDT الرقمية</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --primary: #059669;
+  --primary-dark: #047857;
+  --primary-light: #d1fae5;
+  --accent: #0891b2;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --code-bg: #1e293b;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  direction: rtl;
+}
+
+/* Cover */
+.cover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cover .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.cover h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.cover .subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+.cover .meta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.cover .meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Layout */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* TOC */
+.toc {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  margin: -2rem auto 2rem;
+  max-width: 960px;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.toc h2 {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.toc ol {
+  columns: 2;
+  column-gap: 2rem;
+  padding-right: 1.2rem;
+}
+
+.toc li {
+  margin-bottom: 0.4rem;
+  break-inside: avoid;
+}
+
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s;
+}
+
+.toc a:hover {
+  color: var(--primary);
+}
+
+/* Sections */
+.section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section h2 .num {
+  background: var(--primary);
+  color: white;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.section h3 {
+  font-size: 1.15rem;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+  font-weight: 600;
+}
+
+.section h4 {
+  font-size: 1rem;
+  color: var(--primary-dark);
+  margin: 1.25rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.section p {
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.section ul, .section ol {
+  margin: 0.5rem 0 1rem 0;
+  padding-right: 1.5rem;
+}
+
+.section li {
+  margin-bottom: 0.35rem;
+}
+
+.section strong {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+th {
+  padding: 0.85rem 1rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Code / Diagrams */
+pre {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  direction: ltr;
+  text-align: left;
+  border: 1px solid #334155;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  background: #f1f5f9;
+  color: var(--primary-dark);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  direction: ltr;
+  display: inline-block;
+}
+
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* Blockquote */
+blockquote {
+  background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+  border-right: 4px solid var(--warning);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+  color: #92400e;
+}
+
+blockquote strong {
+  color: #78350f;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.card h4 {
+  color: var(--primary);
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.card p, .card li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Feature boxes */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.feature-box {
+  padding: 1.25rem;
+  border-radius: 10px;
+}
+
+.feature-box.yes {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.feature-box.no {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.feature-box h4 {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.feature-box.yes h4 { color: #047857; }
+.feature-box.no h4 { color: #b91c1c; }
+
+.feature-box ul {
+  padding-right: 1.2rem;
+  font-size: 0.9rem;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  margin: 1.5rem 0;
+  padding-right: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  right: 0.6rem;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--primary), var(--accent));
+  border-radius: 3px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  right: -1.65rem;
+  top: 0.4rem;
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.timeline-item h4 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Wireframe */
+.wireframe {
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 1.5rem;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  margin: 1rem 0;
+  border: 2px solid #334155;
+}
+
+/* Color swatches */
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.color-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 2px solid rgba(0,0,0,0.1);
+}
+
+/* Steps */
+.steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 12px;
+  border: 1px solid #bae6fd;
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.step {
+  background: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.step-arrow {
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+/* Phases bar */
+.phases-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.phase {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 1rem 0.75rem;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 80px;
+}
+
+.phase-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.phase-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.phase-duration {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.phase-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  font-size: 1.2rem;
+  padding: 0 0.25rem;
+}
+
+/* Footer */
+.doc-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+/* Print */
+@media print {
+  body { background: white; }
+  .cover { padding: 2rem; }
+  .toc { box-shadow: none; margin-top: 0; }
+  .section { box-shadow: none; break-inside: avoid; }
+  .toc ol { columns: 1; }
+}
+
+@media (max-width: 768px) {
+  .cover h1 { font-size: 1.75rem; }
+  .toc ol { columns: 1; }
+  .section { padding: 1.25rem; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <header class="cover">
+    <div class="cover-content">
+      <div class="badge">عرض مشروع — موجه للعميل</div>
+      <h1>عرض مشروع محفظة USDT الرقمية</h1>
+      <p class="subtitle">وثيقة موجهة للعميل</p>
+      
+      <div class="meta"><span>الإصدار: 1.0</span><span>التاريخ: يوليو 2026</span><span>الحالة: عرض أولي — قابل للتعديل</span></div>
+    </div>
+  </header>
+
+  <nav class="toc"><h2>فهرس المحتويات</h2><ol><li><a href="#وثيقة-موجهة-للعميل">1. وثيقة موجهة للعميل</a></li><li><a href="#1-ملخص-تنفيذي">2. 1. ملخص تنفيذي</a></li><li><a href="#2-وصف-المشروع">3. 2. وصف المشروع</a></li><li><a href="#3-المتطلبات-الوظيفية">4. 3. المتطلبات الوظيفية</a></li><li><a href="#4-التصاميم-المبدئية">5. 4. التصاميم المبدئية</a></li><li><a href="#5-المتطلبات-التقنية-ملخص-للعميل">6. 5. المتطلبات التقنية (ملخص للعميل)</a></li><li><a href="#6-مراحل-المشروع-والجدول-الزمني">7. 6. مراحل المشروع والجدول الزمني</a></li><li><a href="#7-المخرجات-النهائية-Deliverables">8. 7. المخرجات النهائية (Deliverables)</a></li><li><a href="#8-المتطلبات-من-العميل">9. 8. المتطلبات من العميل</a></li><li><a href="#9-الاعتبارات-القانونية-والتنظيمية">10. 9. الاعتبارات القانونية والتنظيمية</a></li><li><a href="#10-الأمان-طمأنة-العميل">11. 10. الأمان — طمأنة العميل</a></li><li><a href="#11-خطة-ما-بعد-الإطلاق-اختيارية">12. 11. خطة ما بعد الإطلاق (اختيارية)</a></li><li><a href="#12-آلية-التواصل-والمتابعة">13. 12. آلية التواصل والمتابعة</a></li><li><a href="#13-الشروط-والأحكام">14. 13. الشروط والأحكام</a></li><li><a href="#14-الخطوات-التالية">15. 14. الخطوات التالية</a></li></ol></nav>
+
+  <main class="container">
+    <section class="section" id="وثيقة-موجهة-للعميل">
+<h2><span class="num">1</span> وثيقة موجهة للعميل</h2>
+<p><strong>الإصدار:</strong> 1.0</p>
+<p><strong>التاريخ:</strong> يوليو 2026</p>
+<p><strong>الحالة:</strong> عرض أولي — قابل للتعديل</p>
+</section>
+<section class="section" id="1-ملخص-تنفيذي">
+<h2><span class="num">2</span> 1. ملخص تنفيذي</h2>
+<p>نقترح بناء <strong>منصة محفظة رقمية متخصصة في USDT</strong> تتيح للمستخدمين استقبال وإرسال عملة USDT (Tether) بشكل آمن وسهل عبر واجهة ويب حديثة، مع لوحة تحكم إدارية شاملة.</p>
+<h3>ما الذي ستحصل عليه؟</h3><div class="feature-grid"><div class="feature-box yes"><h4>✅ ضمن نطاق المشروع</h4><ul><li>موقع ويب للمستخدمين (استقبال + إرسال USDT)</li><li>لوحة تحكم إدارية كاملة</li><li>نظام تسجيل وتحقق من المستخدمين</li><li>سجل معاملات تفصيلي</li><li>إشعارات فورية</li><li>دعم اللغة العربية والإنجليزية</li></ul></div><div class="feature-box no"><h4>❌ خارج نطاق المشروع</h4><ul><li>تداول أو بيع وشراء USDT</li><li>دعم عملات رقمية أخرى (Bitcoin, Ethereum, etc.)</li><li>تطبيق موبايل (يمكن إضافته لاحقاً)</li><li>شراء USDT ببطاقة ائتمان</li></ul></div></div>
+</section>
+<section class="section" id="2-وصف-المشروع">
+<h2><span class="num">3</span> 2. وصف المشروع</h2>
+<h3>2.1 الرؤية</h3>
+<p>توفير محفظة USDT رقمية بسيطة وآمنة تمكّن الأفراد والشركات من إدارة أموالهم بالـ USDT بسهولة، دون تعقيدات منصات التداول.</p>
+<h3>2.2 الجمهور المستهدف</h3>
+<ul><li>أفراد يحتاجون محفظة USDT لاستقبال وإرسال المدفوعات</li><li>شركات صغيرة ومتوسطة تتعامل بـ USDT</li><li>مستقلون وعمال عن بُعد يستلمون رواتبهم بـ USDT</li></ul>
+<h3>2.3 القيمة المقدمة</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>للمستخدم</th><th>للإدارة</th></tr></thead>
+<tbody>
+<tr><td>محفظة USDT شخصية فورية</td><td>إدارة كاملة للمستخدمين</td></tr>
+<tr><td>استقبال USDT بعنوان أو QR</td><td>مراقبة كل المعاملات</td></tr>
+<tr><td>إرسال USDT لأي عنوان</td><td>الموافقة على السحوبات</td></tr>
+<tr><td>سجل معاملات شفاف</td><td>تقارير وإحصائيات</td></tr>
+<tr><td>أمان عبر 2FA</td><td>إدارة KYC</td></tr>
+<tr><td>واجهة عربية سهلة</td><td>إعدادات مرنة</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="3-المتطلبات-الوظيفية">
+<h2><span class="num">4</span> 3. المتطلبات الوظيفية</h2>
+<h3>3.1 للمستخدم النهائي</h3>
+<h4>أ. التسجيل والدخول</h4>
+<ul><li>إنشاء حساب بالبريد الإلكتروني وكلمة المرور</li><li>تسجيل الدخول الآمن</li><li>استعادة كلمة المرور</li><li>تفعيل المصادقة الثنائية (2FA) — Google Authenticator</li><li>التحقق من رقم الهاتف (اختياري)</li></ul>
+<h4>ب. المحفظة</h4>
+<ul><li>عرض الرصيد الحالي بالـ USDT</li><li>عرض عنوان المحفظة لاستقبال USDT</li><li>عرض QR Code للعنوان (للمسح السريع)</li><li>نسخ العنوان بنقرة واحدة</li><li>اختيار شبكة الاستقبال (TRC20 في المرحلة الأولى)</li></ul>
+<h4>ج. استقبال USDT</h4>
+<ul><li>عرض عنوان الاستقابال بشكل واضح</li><li>QR Code قابل للمشاركة</li><li>تحديث الرصيد تلقائياً عند وصول التحويل</li><li>إشعار فوري (بريد إلكتروني + داخل الموقع) عند استلام USDT</li><li>عرض حالة التحويل (قيد التأكيد / مكتمل)</li></ul>
+<h4>د. إرسال USDT</h4>
+<ul><li>إدخال عنوان المستلم</li><li>إدخال المبلغ</li><li>عرض رسوم الشبكة قبل التأكيد</li><li>التحقق من صحة العنوان</li><li>تأكيد العملية عبر 2FA</li><li>إشعار عند اكتمال الإرسال</li><li>عرض حالة الإرسال (قيد المعالجة / مكتمل / فشل)</li></ul>
+<h4>هـ. سجل المعاملات</h4>
+<ul><li>قائمة بكل المعاملات (إيداع / سحب)</li><li>فلترة حسب: النوع، التاريخ، الحالة</li><li>تفاصيل كل معاملة (المبلغ، العنوان، الهاش، التاريخ، الحالة)</li><li>رابط لعرض المعاملة على مستكشف البلوكشين (Tronscan)</li></ul>
+<h4>و. الملف الشخصي وKYC</h4>
+<ul><li>تعديل البيانات الشخصية</li><li>رفع مستندات التحقق من الهوية (KYC)</li><li>عرض حالة التحقق</li><li>تغيير كلمة المرور</li><li>إدارة 2FA</li></ul>
+<h3>3.2 لوحة التحكم الإدارية</h3>
+<h4>أ. لوحة المعلومات (Dashboard)</h4>
+<ul><li>إجمالي المستخدمين (نشط / معلّق)</li><li>إجمالي الأرصدة بالمنصة</li><li>معاملات اليوم (إيداع / سحب)</li><li>طلبات سحب قيد الانتظار</li><li>طلبات KYC قيد المراجعة</li><li>رسم بياني للمعاملات (آخر 30 يوم)</li></ul>
+<h4>ب. إدارة المستخدمين</h4>
+<ul><li>قائمة المستخدمين مع بحث وفلترة</li><li>عرض تفاصيل كل مستخدم (البيانات، الرصيد، المحفظة)</li><li>تعليق / تفعيل حساب</li><li>عرض سجل نشاط المستخدم</li></ul>
+<h4>ج. إدارة المعاملات</h4>
+<ul><li>قائمة بكل المعاملات في المنصة</li><li>فلترة متقدمة (مستخدم، نوع، تاريخ، حالة، مبلغ)</li><li>عرض تفاصيل المعاملة مع رابط البلوكشين</li><li>تصدير التقارير (Excel / CSV)</li></ul>
+<h4>د. إدارة طلبات السحب</h4>
+<ul><li>قائمة طلبات السحب (قيد الانتظار / موافق / مرفوض)</li><li>الموافقة أو الرفض مع سبب</li><li>إعداد سحب تلقائي تحت حد معين</li><li>سجل قرارات الموافقة</li></ul>
+<h4>هـ. إدارة KYC</h4>
+<ul><li>قائمة طلبات التحقق</li><li>عرض المستندات المرفوعة</li><li>قبول / رفض مع ملاحظات</li><li>تحديد مستوى التحقق</li></ul>
+<h4>و. الإعدادات</h4>
+<ul><li>حدود السحب (يومي / شهري)</li><li>رسوم السحب</li><li>إعدادات الشبكة (TRC20)</li><li>إعدادات الإشعارات</li><li>إدارة حسابات المشرفين وصلاحياتهم</li></ul>
+<h4>ز. سجل التدقيق (Audit Log)</h4>
+<ul><li>تسجيل كل العمليات الإدارية</li><li>من قام بالعملية، متى، وماذا</li></ul>
+</section>
+<section class="section" id="4-التصاميم-المبدئية">
+<h2><span class="num">5</span> 4. التصاميم المبدئية</h2>
+<h3>4.1 الموقع — الصفحة الرئيسية (Landing Page)</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│  [Logo]     الرئيسية | المميزات | كيف يعمل | تواصل    [تسجيل دخول] [إنشاء حساب]  │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│         محفظتك الرقمية للـ USDT                             │
+│         استقبل وأرسل USDT بأمان وسرعة                       │
+│                                                             │
+│         [إنشاء محفظة مجانية]    [تعرف أكثر]                 │
+│                                                             │
+│    ┌─────────┐  ┌─────────┐  ┌─────────┐                   │
+│    │  🔒     │  │  ⚡     │  │  📱     │                   │
+│    │  أمان   │  │  سرعة   │  │  سهولة  │                   │
+│    │  عالي   │  │  فورية  │  │  استخدام│                   │
+│    └─────────┘  └─────────┘  └─────────┘                   │
+│                                                             │
+├─────────────────────────────────────────────────────────────┤
+│  كيف يعمل؟                                                  │
+│  ① أنشئ حسابك  →  ② احصل على محفظتك  →  ③ استقبل وأرسل    │
+├─────────────────────────────────────────────────────────────┤
+│  [Footer: روابط | سياسة الخصوصية | شروط الاستخدام]          │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h3>4.2 لوحة المستخدم — الصفحة الرئيسية (Dashboard)</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│  [Logo]  لوحة التحكم | استقبال | إرسال | المعاملات | ⚙️  [👤 أحمد ▼]  │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  مرحباً، أحمد 👋                                            │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │           رصيدك الحالي                               │   │
+│  │                                                     │   │
+│  │           1,250.00 USDT                             │   │
+│  │           ≈ $1,250.00                             │   │
+│  │                                                     │   │
+│  │     [📥 استقبال]          [📤 إرسال]              │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+│  آخر المعاملات                                              │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │ 📥 استلام    +500.00 USDT    12 يوليو    ✅ مكتمل   │  │
+│  │ 📤 إرسال     -200.00 USDT    10 يوليو    ✅ مكتمل   │  │
+│  │ 📥 استلام    +100.00 USDT    08 يوليو    ✅ مكتمل   │  │
+│  │                                    [عرض الكل →]      │  │
+│  └──────────────────────────────────────────────────────┘  │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h3>4.3 صفحة الاستقبال (Receive)</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│  ← رجوع          استقبال USDT                               │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  الشبكة: [TRC20 (Tron) ▼]                                  │
+│                                                             │
+│         ┌─────────────────────┐                             │
+│         │                     │                             │
+│         │    [QR CODE]        │                             │
+│         │                     │                             │
+│         └─────────────────────┘                             │
+│                                                             │
+│  عنوان محفظتك:                                              │
+│  ┌─────────────────────────────────────────┐ [📋 نسخ]      │
+│  │ TXyz...abc123                           │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  ⚠️ تأكد من إرسال USDT عبر شبكة TRC20 فقط                  │
+│  ⚠️ إرسال عبر شبكة خاطئة قد يؤدي لفقدان الأموال            │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h3>4.4 صفحة الإرسال (Send)</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│  ← رجوع          إرسال USDT                                 │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  الشبكة: [TRC20 (Tron) ▼]                                  │
+│                                                             │
+│  عنوان المستلم:                                             │
+│  ┌─────────────────────────────────────────┐               │
+│  │                                         │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  المبلغ:                                                    │
+│  ┌─────────────────────┐                                    │
+│  │ 0.00                │ USDT   الرصيد: 1,250.00           │
+│  └─────────────────────┘                                    │
+│                                                             │
+│  رسوم الشبكة: ~1.00 USDT                                   │
+│  المبلغ الإجمالي: 0.00 USDT                                │
+│                                                             │
+│  ┌─────────────────────────────────────────┐               │
+│  │            [إرسال USDT]                  │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h3>4.5 لوحة التحكم الإدارية — Dashboard</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│  [Logo] Admin    📊 لوحة المعلومات | 👥 المستخدمين | 💰 المعاملات | 📤 السحوبات | ✅ KYC | ⚙️  [🔔] [👤 Admin]  │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐       │
+│  │ 👥 1,250 │ │ 💰 5.2M  │ │ 📥 45    │ │ 📤 12    │       │
+│  │ مستخدم   │ │ USDT     │ │ إيداع    │ │ سحب      │       │
+│  │ نشط      │ │ إجمالي   │ │ اليوم    │ │ معلّق    │       │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────┘       │
+│                                                             │
+│  ┌─────────────────────────────┐ ┌────────────────────┐   │
+│  │  📈 المعاملات (30 يوم)      │ │ ⚠️ يحتاج انتباهك  │   │
+│  │  [رسم بياني خطي]            │ │                    │   │
+│  │                             │ │ • 12 سحب معلّق     │   │
+│  │                             │ │ • 5 KYC جديد       │   │
+│  │                             │ │ • رصيد Hot منخفض   │   │
+│  └─────────────────────────────┘ └────────────────────┘   │
+│                                                             │
+│  آخر المعاملات                                              │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │ المستخدم  │ النوع  │ المبلغ    │ الحالة  │ التاريخ    │  │
+│  │ أحمد      │ إيداع  │ +500 USDT │ ✅      │ 12/07     │  │
+│  │ سارة      │ سحب    │ -200 USDT │ ⏳      │ 12/07     │  │
+│  │ محمد      │ إيداع  │ +1000 USDT│ ✅      │ 11/07     │  │
+│  └──────────────────────────────────────────────────────┘  │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h3>4.6 صفحة إدارة السحوبات</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│  إدارة طلبات السحب                    [فلتر: الكل ▼] [بحث]  │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │ # │ المستخدم │ المبلغ    │ العنوان      │ الحالة │ إجراء │  │
+│  │ 1 │ سارة     │ 200 USDT  │ TYz...abc    │ ⏳     │ [✅][❌]│  │
+│  │ 2 │ خالد     │ 5000 USDT │ TXa...def    │ ⏳     │ [✅][❌]│  │
+│  │ 3 │ نورة     │ 50 USDT   │ TAb...ghi    │ ✅     │ —     │  │
+│  └──────────────────────────────────────────────────────┘  │
+│                                                             │
+│  عند الضغط على ✅:                                          │
+│  ┌─────────────────────────────────┐                       │
+│  │ تأكيد الموافقة على السحب        │                       │
+│  │ المبلغ: 200 USDT               │                       │
+│  │ إلى: TYz...abc                 │                       │
+│  │ [تأكيد الموافقة]  [إلغاء]      │                       │
+│  └─────────────────────────────────┘                       │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</pre></div>
+<h3>4.7 الألوان والهوية البصرية المقترحة</h3><div class="colors"><div class="color-item"><div class="swatch" style="background:#2563EB;"></div><div><strong>اللون الأساسي (أزرق)</strong><br><code>#2563EB</code></div></div><div class="color-item"><div class="swatch" style="background:#10B981;"></div><div><strong>اللون الثانوي (أخضر)</strong><br><code>#10B981</code></div></div><div class="color-item"><div class="swatch" style="background:#F59E0B;"></div><div><strong>لون التحذير (برتقالي)</strong><br><code>#F59E0B</code></div></div><div class="color-item"><div class="swatch" style="background:#EF4444;"></div><div><strong>لون الخطر (أحمر)</strong><br><code>#EF4444</code></div></div><div class="color-item"><div class="swatch" style="background:#F8FAFC;"></div><div><strong>الخلفية (رمادي فاتح)</strong><br><code>#F8FAFC</code></div></div><div class="color-item"><div class="swatch" style="background:#1E293B;"></div><div><strong>النص (رمادي داكن)</strong><br><code>#1E293B</code></div></div><div class="color-item"><div class="swatch" style="background:#FFFFFF;"></div><div><strong>البطاقات (أبيض)</strong><br><code>#FFFFFF</code></div></div></div>
+<div class="table-wrap"><table>
+<thead><tr><th>العنصر</th><th>اللون</th><th>الاستخدام</th></tr></thead>
+<tbody>
+<tr><td>اللون الأساسي</td><td><code>#2563EB</code> (أزرق)</td><td>أزرار، روابط، عناوين</td></tr>
+<tr><td>اللون الثانوي</td><td><code>#10B981</code> (أخضر)</td><td>نجاح، إيداع، رصيد</td></tr>
+<tr><td>لون التحذير</td><td><code>#F59E0B</code> (برتقالي)</td><td>انتظار، تنبيهات</td></tr>
+<tr><td>لون الخطر</td><td><code>#EF4444</code> (أحمر)</td><td>أخطاء، سحب، رفض</td></tr>
+<tr><td>الخلفية</td><td><code>#F8FAFC</code> (رمادي فاتح)</td><td>خلفية الصفحات</td></tr>
+<tr><td>النص</td><td><code>#1E293B</code> (رمادي داكن)</td><td>النصوص الرئيسية</td></tr>
+<tr><td>البطاقات</td><td><code>#FFFFFF</code></td><td>بطاقات المحتوى</td></tr>
+</tbody></table></div>
+<blockquote><p><strong>ملاحظة:</strong> الألوان قابلة للتعديل حسب هوية العميل التجارية.</p></blockquote>
+</section>
+<section class="section" id="5-المتطلبات-التقنية-ملخص-للعميل">
+<h2><span class="num">6</span> 5. المتطلبات التقنية (ملخص للعميل)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>البند</th><th>التفاصيل</th></tr></thead>
+<tbody>
+<tr><td>نوع التطبيق</td><td>موقع ويب (Web Application)</td></tr>
+<tr><td>تقنية الواجهة</td><td>Vue.js — سريع وحديث</td></tr>
+<tr><td>تقنية الخادم</td><td>Laravel — آمن وموثوق</td></tr>
+<tr><td>قاعدة البيانات</td><td>MySQL</td></tr>
+<tr><td>الاستضافة</td><td>سحابة (Cloud Server)</td></tr>
+<tr><td>الشبكة المدعومة</td><td>TRC20 (Tron) — المرحلة الأولى</td></tr>
+<tr><td>الأمان</td><td>HTTPS + تشفير + 2FA</td></tr>
+<tr><td>اللغات</td><td>العربية + الإنجليزية</td></tr>
+<tr><td>التوافق</td><td>جميع المتصفحات + الموبايل</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="6-مراحل-المشروع-والجدول-الزمني">
+<h2><span class="num">7</span> 6. مراحل المشروع والجدول الزمني</h2>
+<h3>6.1 نظرة عامة على المراحل</h3>
+<div class="phases-bar">
+  <div class="phase" style="flex:2"><span class="phase-num">1</span><span class="phase-name">التخطيط</span><span class="phase-duration">أسبوعان</span></div>
+  <div class="phase-arrow">←</div>
+  <div class="phase" style="flex:2"><span class="phase-num">2</span><span class="phase-name">التصميم</span><span class="phase-duration">أسبوعان</span></div>
+  <div class="phase-arrow">←</div>
+  <div class="phase" style="flex:8"><span class="phase-num">3</span><span class="phase-name">التطوير</span><span class="phase-duration">8 أسابيع</span></div>
+  <div class="phase-arrow">←</div>
+  <div class="phase" style="flex:2"><span class="phase-num">4</span><span class="phase-name">الاختبار</span><span class="phase-duration">أسبوعان</span></div>
+  <div class="phase-arrow">←</div>
+  <div class="phase" style="flex:1"><span class="phase-num">5</span><span class="phase-name">الإطلاق</span><span class="phase-duration">أسبوع</span></div>
+</div>
+<p style="text-align:center;margin:1rem 0;font-weight:600;color:var(--primary);">المدة الإجمالية: 14-15 أسبوع (3.5 شهر تقريباً)</p>
+
+<div class="wireframe"><pre>المرحلة 1          المرحلة 2          المرحلة 3          المرحلة 4          المرحلة 5
+ التخطيط      →    التصميم       →    التطوير       →    الاختبار      →    الإطلاق
+ (أسبوعان)         (أسبوعان)         (8 أسابيع)        (أسبوعان)         (أسبوع واحد)
+                                                                         
+◄─────────────────────────── 14 أسبوع (3.5 شهر) ──────────────────────────►</pre></div>
+<h3>6.2 تفاصيل كل مرحلة</h3>
+<h4>المرحلة 1: التخطيط والتحليل (أسبوعان)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>تحليل المتطلبات التفصيلي</td><td>وثيقة المتطلبات المعتمدة</td></tr>
+<tr><td>1</td><td>دراسة الجوانب القانونية والتنظيمية</td><td>تقرير الامتثال</td></tr>
+<tr><td>2</td><td>تحديد الشبكات والسياسات</td><td>وثيقة القرارات التقنية</td></tr>
+<tr><td>2</td><td>إعداد بيئة التطوير</td><td>بيئة Dev + Staging جاهزة</td></tr>
+</tbody></table></div>
+<p><strong>نقطة مراجعة:</strong> اعتماد المتطلبات والقرارات قبل الانتقال للتصميم.</p>
+<h4>المرحلة 2: التصميم (أسبوعان)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>تصميم واجهات المستخدم (UI/UX)</td><td>تصاميم Figma للموقع</td></tr>
+<tr><td>3</td><td>تصميم لوحة التحكم الإدارية</td><td>تصاميم Figma للوحة الإدارة</td></tr>
+<tr><td>4</td><td>مراجعة التصاميم مع العميل</td><td>تصاميم معتمدة</td></tr>
+<tr><td>4</td><td>تصميم قاعدة البيانات</td><td>مخطط قاعدة البيانات</td></tr>
+</tbody></table></div>
+<p><strong>نقطة مراجعة:</strong> اعتماد التصاميم قبل بدء التطوير.</p>
+<h4>المرحلة 3: التطوير (8 أسابيع)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>تطوير نظام التسجيل والدخول + 2FA</td><td>نظام مصادقة كامل</td></tr>
+<tr><td>5-6</td><td>تطوير نظام المحفظة (إنشاء، عرض، QR)</td><td>محفظة تعمل على Testnet</td></tr>
+<tr><td>6-7</td><td>تطوير استقبال USDT (مراقبة البلوكشين)</td><td>إيداع تلقائي يعمل</td></tr>
+<tr><td>7-8</td><td>تطوير إرسال USDT</td><td>سحب يعمل على Testnet</td></tr>
+<tr><td>8-9</td><td>تطوير سجل المعاملات والإشعارات</td><td>سجل + إشعارات</td></tr>
+<tr><td>9-10</td><td>تطوير لوحة التحكم الإدارية</td><td>لوحة إدارة كاملة</td></tr>
+<tr><td>10-11</td><td>تطوير KYC + الإعدادات</td><td>نظام KYC + إعدادات</td></tr>
+<tr><td>11-12</td><td>التكامل والاختبار الداخلي</td><td>نظام متكامل</td></tr>
+</tbody></table></div>
+<p><strong>نقاط مراجعة:</strong> عرض تقدم أسبوعي + عرض نسخة تجريبية في الأسبوع 10.</p>
+<h4>المرحلة 4: الاختبار وضمان الجودة (أسبوعان)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>13</td><td>اختبار وظيفي شامل (UAT)</td><td>تقرير الأخطاء</td></tr>
+<tr><td>13</td><td>اختبار الأمان</td><td>تقرير الأمان</td></tr>
+<tr><td>14</td><td>اختبار على Testnet (إيداع وسحب حقيقي)</td><td>تأكيد عمل البلوكشين</td></tr>
+<tr><td>14</td><td>إصلاح الأخطاء + اختبار الأداء</td><td>نظام مستقر</td></tr>
+</tbody></table></div>
+<p><strong>نقطة مراجعة:</strong> موافقة العميل على النسخة النهائية.</p>
+<h4>المرحلة 5: الإطلاق والتسليم (أسبوع واحد)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>الأسبوع</th><th>المهام</th><th>المخرجات</th></tr></thead>
+<tbody>
+<tr><td>15</td><td>نشر على سيرفر الإنتاج (Mainnet)</td><td>موقع حي</td></tr>
+<tr><td>15</td><td>تسليم الوثائق الفنية</td><td>دليل التشغيل</td></tr>
+<tr><td>15</td><td>تدريب فريق الإدارة</td><td>جلسة تدريب مسجّلة</td></tr>
+<tr><td>15</td><td>فترة ضمان (30 يوم)</td><td>دعم فني مجاني</td></tr>
+</tbody></table></div>
+<h3>6.3 الجدول الزمني المرئي</h3>
+<div class="wireframe"><pre>        شهر 1              شهر 2              شهر 3              شهر 3.5
+   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐   ┌──────────┐
+   │ ▓▓ التخطيط   │   │ ▓▓▓▓▓▓▓▓    │   │ ▓▓▓▓▓▓▓▓    │   │ ▓▓ ▓    │
+   │ ▓▓ التصميم   │   │  التطوير    │   │  التطوير    │   │اختبار إطلاق│
+   └──────────────┘   └──────────────┘   └──────────────┘   └──────────┘
+    أ 2  3  4           5  6  7  8         9  10 11 12       13 14 15</pre></div>
+<p><strong>المدة الإجمالية: 14-15 أسبوع (3.5 شهر تقريباً)</strong></p>
+</section>
+<section class="section" id="7-المخرجات-النهائية-Deliverables">
+<h2><span class="num">8</span> 7. المخرجات النهائية (Deliverables)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>المخرج</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>موقع ويب للمستخدمين</td><td>واجهة كاملة (استقبال، إرسال، سجل)</td></tr>
+<tr><td>2</td><td>لوحة تحكم إدارية</td><td>إدارة شاملة للمنصة</td></tr>
+<tr><td>3</td><td>API Backend</td><td>خادم Laravel مع API كامل</td></tr>
+<tr><td>4</td><td>قاعدة بيانات</td><td>مهيّأة ومُحسَّنة</td></tr>
+<tr><td>5</td><td>كود المصدر</td><td>مستودع Git كامل</td></tr>
+<tr><td>6</td><td>دليل التشغيل</td><td>وثيقة تشغيل وصيانة</td></tr>
+<tr><td>7</td><td>دليل المستخدم</td><td>شرح استخدام المنصة</td></tr>
+<tr><td>8</td><td>جلسة تدريب</td><td>تدريب فريق الإدارة</td></tr>
+<tr><td>9</td><td>فترة ضمان</td><td>30 يوم دعم فني مجاني</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="8-المتطلبات-من-العميل">
+<h2><span class="num">9</span> 8. المتطلبات من العميل</h2>
+<p>لكي يسير المشروع بسلاسة، نحتاج من العميل:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>المتطلب</th><th>التفاصيل</th><th>الموعد</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>هوية بصرية</td><td>شعار، ألوان (إن وُجدت)</td><td>قبل التصميم</td></tr>
+<tr><td>2</td><td>اسم المنصة</td><td>الاسم التجاري للمحفظة</td><td>قبل التصميم</td></tr>
+<tr><td>3</td><td>نطاق (Domain)</td><td>اسم الموقع (مثال: mywallet.com)</td><td>قبل الإطلاق</td></tr>
+<tr><td>4</td><td>استضافة</td><td>سيرفر سحابي (يمكننا المساعدة)</td><td>قبل الإطلاق</td></tr>
+<tr><td>5</td><td>بريد إلكتروني</td><td>لإرسال إشعارات المستخدمين</td><td>قبل التطوير</td></tr>
+<tr><td>6</td><td>قرارات سياسية</td><td>حدود السحب، الرسوم، KYC</td><td>قبل التطوير</td></tr>
+<tr><td>7</td><td>استشارة قانونية</td><td>التراخيص المطلوبة في بلد التشغيل</td><td>قبل الإطلاق</td></tr>
+<tr><td>8</td><td>موافقة على التصاميم</td><td>مراجعة واعتماد التصاميم</td><td>أسبوع 4</td></tr>
+<tr><td>9</td><td>اختبار قبول (UAT)</td><td>تجربة المنصة والموافقة</td><td>أسبوع 13-14</td></tr>
+<tr><td>10</td><td>محفظة TRX</td><td>لدفع رسوم شبكة Tron</td><td>قبل الإطلاق</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="9-الاعتبارات-القانونية-والتنظيمية">
+<h2><span class="num">10</span> 9. الاعتبارات القانونية والتنظيمية</h2>
+<blockquote><p><strong>تنبيه مهم:</strong> التعامل مع العملات الرقمية يخضع لقوانين وتنظيمات تختلف من دولة لأخرى.</p></blockquote>
+<h3>ما يجب على العميل التحقق منه:</h3>
+<ol><li><strong>الترخيص:</strong> هل تحتاج المنصة ترخيصاً من الجهة الرقابية المحلية؟</li><li><strong>KYC/AML:</strong> هل يُلزم التحقق من هوية المستخدمين قانونياً؟</li><li><strong>الضرائب:</strong> ما هي الالتزامات الضريبية المترتبة؟</li><li><strong>حماية البيانات:</strong> الالتزام بقوانين حماية البيانات المحلية</li><li><strong>شروط الاستخدام:</strong> صياغة قانونية لشروط الاستخدام وسياسة الخصوصية</li><li><strong>إفصاح المخاطر:</strong> تحذير المستخدمين من مخاطر العملات الرقمية</li></ol>
+<p><strong>نوصي بشدة بالاستعانة بمحامٍ متخصص في العملات الرقمية قبل الإطلاق.</strong></p>
+</section>
+<section class="section" id="10-الأمان-طمأنة-العميل">
+<h2><span class="num">11</span> 10. الأمان — طمأنة العميل</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>الإجراء</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>🔒 تشفير SSL</td><td>كل الاتصالات مشفّرة</td></tr>
+<tr><td>🔑 تشفير المفاتيح</td><td>مفاتيح المحافظ مشفّرة بأعلى المعايير</td></tr>
+<tr><td>📱 مصادقة ثنائية</td><td>2FA إلزامي للعمليات الحساسة</td></tr>
+<tr><td>🛡️ حماية من الاختراق</td><td>Rate Limiting + CSRF + SQL Injection Protection</td></tr>
+<tr><td>📋 سجل تدقيق</td><td>تتبع كل العملية في المنصة</td></tr>
+<tr><td>💰 محفظة باردة</td><td>الأموال الزائدة في محفظة offline</td></tr>
+<tr><td>🔄 نسخ احتياطي</td><td>نسخ يومي لقاعدة البيانات</td></tr>
+<tr><td>👁️ مراقبة 24/7</td><td>تنبيهات فورية عند أي نشاط مشبوه</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="11-خطة-ما-بعد-الإطلاق-اختيارية">
+<h2><span class="num">12</span> 11. خطة ما بعد الإطلاق (اختيارية)</h2>
+<p>بعد إطلاق المرحلة الأولى، يمكن التوسع بـ:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>المرحلة المستقبلية</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>دعم شبكات إضافية</td><td>ERC20 (Ethereum), BEP20 (BSC)</td></tr>
+<tr><td>تطبيق موبايل</td><td>iOS + Android</td></tr>
+<tr><td>KYC آلي</td><td>تكامل مع Sumsub أو Onfido</td></tr>
+<tr><td>API للشركات</td><td>تمكين الشركات من الربط برمجياً</td></tr>
+<tr><td>إشعارات SMS</td><td>إشعارات عبر الرسائل النصية</td></tr>
+<tr><td>تقارير متقدمة</td><td>تحليلات ولوحات معلومات متقدمة</td></tr>
+<tr><td>White Label</td><td>إتاحة المنصة لأطراف أخرى</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="12-آلية-التواصل-والمتابعة">
+<h2><span class="num">13</span> 12. آلية التواصل والمتابعة</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>البند</th><th>التفاصيل</th></tr></thead>
+<tbody>
+<tr><td>اجتماع أسبوعي</td><td>مراجعة التقدم كل أسبوع (30 دقيقة)</td></tr>
+<tr><td>تقرير أسبوعي</td><td>ملخص مكتوب بالإنجازات والخطة</td></tr>
+<tr><td>قناة تواصل</td><td>WhatsApp / Slack / Email</td></tr>
+<tr><td>عرض تجريبي</td><td>نسخة تجريبية في منتصف التطوير</td></tr>
+<tr><td>نقاط مراجعة</td><td>اعتماد رسمي في نهاية كل مرحلة</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="13-الشروط-والأحكام">
+<h2><span class="num">14</span> 13. الشروط والأحكام</h2>
+<ol><li>الجدول الزمني يبدأ من تاريخ اعتماد العقد وتسليم المتطلبات</li><li>أي تعديل على المتطلبات بعد الاعتماد قد يؤثر على الجدول</li><li>فترة الضمان 30 يوماً من تاريخ الإطلاق</li><li>الكود المصدر يُسلَّم للعميل بعد السداد الكامل</li><li>مسؤولية الامتثال القانوني تقع على العميل</li><li>تكاليف الاستضافة والخدمات الخارجية (بريد، SMS، API) على العميل</li></ol>
+</section>
+<section class="section" id="14-الخطوات-التالية">
+<h2><span class="num">15</span> 14. الخطوات التالية</h2>
+<div class="steps">
+  <div class="step-row">
+    <div class="step">① مراجعة العرض</div>
+    <span class="step-arrow">↓</span>
+    <div class="step">② اعتماد النطاق والجدول</div>
+    <span class="step-arrow">↓</span>
+    <div class="step">③ توقيع العقد</div>
+    <span class="step-arrow">↓</span>
+    <div class="step">④ تسليم المتطلبات</div>
+    <span class="step-arrow">↓</span>
+    <div class="step">⑤ انطلاقة المشروع 🚀</div>
+  </div>
+</div>
+
+<p><strong>للاستفسارات والمناقشة، نحن جاهزون للإجابة على أي سؤال.</strong></p>
+<p>*هذا العرض أولي وقابل للتعديل بناءً على متطلبات العميل المحددة وميزانيته.*</p>
+</section>
+    <footer class="doc-footer">
+      <p>هذا العرض أولي وقابل للتعديل بناءً على متطلبات العميل المحددة وميزانيته.</p>
+      <p style="margin-top:0.5rem;">يوليو 2026 — جميع الحقوق محفوظة</p>
+    </footer>
+  </main>
+</body>
+</html>

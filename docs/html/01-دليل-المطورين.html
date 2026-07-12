@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل المطورين — محفظة USDT الرقمية</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --accent: #7c3aed;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --code-bg: #1e293b;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  direction: rtl;
+}
+
+/* Cover */
+.cover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--accent) 100%);
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cover .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.cover h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.cover .subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+.cover .meta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.cover .meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Layout */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* TOC */
+.toc {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  margin: -2rem auto 2rem;
+  max-width: 960px;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.toc h2 {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.toc ol {
+  columns: 2;
+  column-gap: 2rem;
+  padding-right: 1.2rem;
+}
+
+.toc li {
+  margin-bottom: 0.4rem;
+  break-inside: avoid;
+}
+
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.92rem;
+  transition: color 0.2s;
+}
+
+.toc a:hover {
+  color: var(--primary);
+}
+
+/* Sections */
+.section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section h2 .num {
+  background: var(--primary);
+  color: white;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.section h3 {
+  font-size: 1.15rem;
+  color: var(--text);
+  margin: 1.5rem 0 0.75rem;
+  font-weight: 600;
+}
+
+.section h4 {
+  font-size: 1rem;
+  color: var(--primary-dark);
+  margin: 1.25rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.section p {
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.section ul, .section ol {
+  margin: 0.5rem 0 1rem 0;
+  padding-right: 1.5rem;
+}
+
+.section li {
+  margin-bottom: 0.35rem;
+}
+
+.section strong {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+th {
+  padding: 0.85rem 1rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Code / Diagrams */
+pre {
+  background: var(--code-bg);
+  color: #e2e8f0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0 1.5rem;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  direction: ltr;
+  text-align: left;
+  border: 1px solid #334155;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  background: #f1f5f9;
+  color: var(--primary-dark);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  direction: ltr;
+  display: inline-block;
+}
+
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* Blockquote */
+blockquote {
+  background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+  border-right: 4px solid var(--warning);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+  color: #92400e;
+}
+
+blockquote strong {
+  color: #78350f;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.card h4 {
+  color: var(--primary);
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.card p, .card li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Feature boxes */
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.feature-box {
+  padding: 1.25rem;
+  border-radius: 10px;
+}
+
+.feature-box.yes {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.feature-box.no {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.feature-box h4 {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.feature-box.yes h4 { color: #047857; }
+.feature-box.no h4 { color: #b91c1c; }
+
+.feature-box ul {
+  padding-right: 1.2rem;
+  font-size: 0.9rem;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  margin: 1.5rem 0;
+  padding-right: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  right: 0.6rem;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--primary), var(--accent));
+  border-radius: 3px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  right: -1.65rem;
+  top: 0.4rem;
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.timeline-item h4 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+/* Wireframe */
+.wireframe {
+  background: #1e293b;
+  color: #94a3b8;
+  padding: 1.5rem;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+  margin: 1rem 0;
+  border: 2px solid #334155;
+}
+
+/* Color swatches */
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.color-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  border: 2px solid rgba(0,0,0,0.1);
+}
+
+/* Steps */
+.steps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-radius: 12px;
+  border: 1px solid #bae6fd;
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.step {
+  background: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.step-arrow {
+  color: var(--primary);
+  font-size: 1.2rem;
+}
+
+/* Phases bar */
+.phases-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.phase {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 1rem 0.75rem;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 80px;
+}
+
+.phase-num {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.phase-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.phase-duration {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.phase-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  font-size: 1.2rem;
+  padding: 0 0.25rem;
+}
+
+/* Footer */
+.doc-footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+/* Print */
+@media print {
+  body { background: white; }
+  .cover { padding: 2rem; }
+  .toc { box-shadow: none; margin-top: 0; }
+  .section { box-shadow: none; break-inside: avoid; }
+  .toc ol { columns: 1; }
+}
+
+@media (max-width: 768px) {
+  .cover h1 { font-size: 1.75rem; }
+  .toc ol { columns: 1; }
+  .section { padding: 1.25rem; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <header class="cover">
+    <div class="cover-content">
+      <div class="badge">وثيقة تقنية — فريق التطوير</div>
+      <h1>دليل المطورين — محفظة USDT الرقمية</h1>
+      <p class="subtitle">Laravel (Backend) + Vue.js (Frontend)</p>
+      <p style="opacity:0.85;max-width:600px;margin:0 auto 1.5rem;font-size:0.95rem;">وثيقة تقنية موجهة لفريق التطوير — لا تحتوي على كود، بل على الأفكار المعمارية، المتطلبات، التكاملات، والموافقات المطلوبة.</p>
+      <div class="meta"><span>الإصدار: 1.0</span><span>التاريخ: يوليو 2026</span></div>
+    </div>
+  </header>
+
+  <nav class="toc"><h2>فهرس المحتويات</h2><ol><li><a href="#Laravel-Backend-Vuejs-Frontend">1. Laravel (Backend) + Vue.js (Frontend)</a></li><li><a href="#1-نظرة-عامة-على-المشروع">2. 1. نظرة عامة على المشروع</a></li><li><a href="#2-المعمارية-التقنية-Architecture">3. 2. المعمارية التقنية (Architecture)</a></li><li><a href="#3-كيف-يعمل-النظام؟-Business-Logic">4. 3. كيف يعمل النظام؟ (Business Logic)</a></li><li><a href="#4-التكامل-مع-البلوكشين">5. 4. التكامل مع البلوكشين</a></li><li><a href="#5-الأمان-Security">6. 5. الأمان (Security)</a></li><li><a href="#6-الموافقات-والامتثال-القانوني-Compliance">7. 6. الموافقات والامتثال القانوني (Compliance)</a></li><li><a href="#7-هيكل-قاعدة-البيانات-مفاهيمي">8. 7. هيكل قاعدة البيانات (مفاهيمي)</a></li><li><a href="#8-واجهات-API-مفاهيمية">9. 8. واجهات API (مفاهيمية)</a></li><li><a href="#9-هيكل-المشروع-Project-Structure">10. 9. هيكل المشروع (Project Structure)</a></li><li><a href="#10-البنية-التحتية-Infrastructure">11. 10. البنية التحتية (Infrastructure)</a></li><li><a href="#11-الاختبار-Testing-Strategy">12. 11. الاختبار (Testing Strategy)</a></li><li><a href="#12-المراقبة-والتنبيهات-Monitoring">13. 12. المراقبة والتنبيهات (Monitoring)</a></li><li><a href="#13-المخاطر-التقنية-والتخفيف-منها">14. 13. المخاطر التقنية والتخفيف منها</a></li><li><a href="#14-الحزم-والمكتبات-المقترحة">15. 14. الحزم والمكتبات المقترحة</a></li><li><a href="#15-قرارات-يجب-اتخاذها-قبل-البدء">16. 15. قرارات يجب اتخاذها قبل البدء</a></li><li><a href="#16-ملخص">17. 16. ملخص</a></li></ol></nav>
+
+  <main class="container">
+    <section class="section" id="Laravel-Backend-Vuejs-Frontend">
+<h2><span class="num">1</span> Laravel (Backend) + Vue.js (Frontend)</h2>
+<p><strong>الإصدار:</strong> 1.0</p>
+<p><strong>التاريخ:</strong> يوليو 2026</p>
+<p><strong>الغرض:</strong> وثيقة تقنية موجهة لفريق التطوير — لا تحتوي على كود، بل على الأفكار المعمارية، المتطلبات، التكاملات، والموافقات المطلوبة.</p>
+</section>
+<section class="section" id="1-نظرة-عامة-على-المشروع">
+<h2><span class="num">2</span> 1. نظرة عامة على المشروع</h2>
+<h3>1.1 ما هو المشروع؟</h3>
+<p>منصة محفظة رقمية <strong>مخصصة لعملة USDT فقط</strong>، تتيح للمستخدمين:</p>
+<ul><li><strong>استقبال</strong> USDT عبر عنوان محفظة مخصص</li><li><strong>إرسال</strong> USDT إلى عناوين خارجية</li><li><strong>عرض</strong> الرصيد وسجل المعاملات</li></ul>
+<p><strong>لا يوجد تداول أو تحويل بين عملات</strong> — فقط إرسال واستقبال USDT.</p>
+<h3>1.2 نطاق المشروع (Scope)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ضمن النطاق</th><th>خارج النطاق</th></tr></thead>
+<tbody>
+<tr><td>تسجيل ودخول المستخدمين</td><td>تداول USDT مقابل عملات أخرى</td></tr>
+<tr><td>إنشاء محفظة USDT لكل مستخدم</td><td>شراء USDT ببطاقة ائتمان</td></tr>
+<tr><td>استقبال USDT (Deposit)</td><td>P2P بين المستخدمين</td></tr>
+<tr><td>إرسال USDT (Withdrawal)</td><td>Staking أو Farming</td></tr>
+<tr><td>سجل المعاملات</td><td>دعم عملات أخرى غير USDT</td></tr>
+<tr><td>لوحة تحكم إدارية</td><td>تطبيق موبايل (مرحلة لاحقة اختيارية)</td></tr>
+<tr><td>إشعارات (بريد / داخل التطبيق)</td><td></td></tr>
+</tbody></table></div>
+<h3>1.3 الشبكات المدعومة (قرار معماري مبكر)</h3>
+<p>USDT متوفر على عدة شبكات بلوكشين. يجب تحديد الشبكات المدعومة <strong>قبل بدء التطوير</strong>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>الشبكة</th><th>المعيار</th><th>رسوم التحويل</th><th>سرعة التأكيد</th><th>ملاحظات</th></tr></thead>
+<tbody>
+<tr><td><strong>TRC20</strong> (Tron)</td><td>TRC-20</td><td>منخفضة جداً (~1 USDT)</td><td>~3 ثوانٍ</td><td>الأكثر شيوعاً للتحويلات</td></tr>
+<tr><td><strong>ERC20</strong> (Ethereum)</td><td>ERC-20</td><td>مرتفعة (تتغير حسب Gas)</td><td>~15 ثانية–5 دقائق</td><td>شائعة لكن مكلفة</td></tr>
+<tr><td><strong>BEP20</strong> (BSC)</td><td>BEP-20</td><td>منخفضة</td><td>~3 ثوانٍ</td><td>بديل أرخص عن Ethereum</td></tr>
+</tbody></table></div>
+<p><strong>التوصية للمرحلة الأولى:</strong> البدء بشبكة <strong>TRC20</strong> فقط لتقليل التعقيد، ثم إضافة شبكات أخرى لاحقاً.</p>
+</section>
+<section class="section" id="2-المعمارية-التقنية-Architecture">
+<h2><span class="num">3</span> 2. المعمارية التقنية (Architecture)</h2>
+<h3>2.1 هيكل النظام العام</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────────────────────┐
+│                    المستخدم النهائي                          │
+│              (متصفح — Vue.js SPA)                           │
+└────────────────────────┬────────────────────────────────────┘
+                         │ HTTPS / REST API
+┌────────────────────────▼────────────────────────────────────┐
+│                  Laravel Backend API                         │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────────┐  │
+│  │ Auth     │ │ Wallet   │ │ Tx       │ │ Notification │  │
+│  │ Module   │ │ Module   │ │ Module   │ │ Module       │  │
+│  └──────────┘ └──────────┘ └──────────┘ └──────────────┘  │
+└────────┬───────────────┬──────────────────┬─────────────────┘
+         │               │                  │
+    ┌────▼────┐    ┌─────▼─────┐     ┌─────▼─────┐
+    │ MySQL/  │    │ Redis     │     │ Queue     │
+    │ Postgres│    │ (Cache)   │     │ (Jobs)    │
+    └─────────┘    └───────────┘     └───────────┘
+                         │
+              ┌──────────▼──────────┐
+              │ Blockchain Service   │
+              │ (Tron / ETH / BSC)  │
+              └──────────┬──────────┘
+                         │
+              ┌──────────▼──────────┐
+              │ عقدة البلوكشين أو    │
+              │ مزود API خارجي       │
+              │ (TronGrid, Infura)  │
+              └─────────────────────┘</pre></div>
+<h3>2.2 تقسيم المسؤوليات</h3>
+<div class="cards">
+  <div class="card"><h4>🖥️ Frontend</h4><p>Vue.js 3 + Pinia + Vue Router + TailwindCSS</p></div>
+  <div class="card"><h4>⚙️ Backend</h4><p>Laravel 11 + Sanctum + Horizon + MySQL</p></div>
+  <div class="card"><h4>⛓️ Blockchain</h4><p>TRC20 + TronGrid API + iexbase/tron-api</p></div>
+  <div class="card"><h4>🔐 Security</h4><p>AES-256 + 2FA + KMS + Cold Wallet</p></div>
+</div>
+
+<h4>Frontend — Vue.js 3</h4>
+<ul><li><strong>SPA</strong> (Single Page Application) باستخدام Vue 3 + Vue Router + Pinia</li><li>واجهة المستخدم: استقبال، إرسال، الرصيد، السجل</li><li>التحقق من صحة المدخلات على مستوى العميل</li><li>عرض QR Code لعنوان الاستقبال</li><li>دعم RTL للغة العربية</li><li>Responsive Design (موبايل + ديسكتوب)</li></ul>
+<h4>Backend — Laravel 11</h4>
+<ul><li><strong>RESTful API</strong> محمي بـ JWT أو Laravel Sanctum</li><li>إدارة المحافظ والمفاتيح الخاصة (مشفّرة)</li><li>مراقبة البلوكشين للإيداعات الواردة</li><li>معالجة طلبات السحب (Withdrawal)</li><li>لوحة تحكم إدارية (يمكن أن تكون Vue.js منفصلة أو Inertia.js)</li><li>Jobs و Queues لمعالجة المعاملات بشكل غير متزامن</li><li>سجلات تدقيق (Audit Logs)</li></ul>
+<h4>قاعدة البيانات</h4>
+<ul><li><strong>MySQL 8</strong> أو <strong>PostgreSQL 15</strong></li><li>جداول: users, wallets, transactions, withdrawals, deposits, admin_users, audit_logs, settings</li></ul>
+<h4>Redis</h4>
+<ul><li>تخزين مؤقت للأرصدة</li><li>Rate Limiting</li><li>جلسات المستخدمين</li></ul>
+<h4>Queue System</h4>
+<ul><li>Laravel Horizon + Redis</li><li>معالجة: مراقبة الإيداعات، تنفيذ السحوبات، إرسال الإشعارات</li></ul>
+</section>
+<section class="section" id="3-كيف-يعمل-النظام؟-Business-Logic">
+<h2><span class="num">4</span> 3. كيف يعمل النظام؟ (Business Logic)</h2>
+<h3>3.1 تسجيل المستخدم وإنشاء المحفظة</h3>
+<div class="wireframe"><pre>المستخدم يسجّل → Laravel ينشئ حساباً
+                → يُولَّد زوج مفاتيح (Public/Private Key) للشبكة المختارة
+                → المفتاح الخاص يُشفَّر ويُخزَّن في قاعدة البيانات
+                → يُعرض عنوان المحفظة (Public Address) للمستخدم</pre></div>
+<p><strong>نقطة حرجة:</strong> المفتاح الخاص يجب أن يُشفَّر باستخدام <strong>AES-256</strong> مع مفتاح رئيسي (Master Key) مخزّن في متغيرات البيئة أو <strong>HSM/KMS</strong> في الإنتاج.</p>
+<h3>3.2 استقبال USDT (Deposit Flow)</h3>
+<pre><code>1. المستخدم يعرض عنوان محفظته (أو QR Code)
+2. مرسل خارجي يرسل USDT إلى هذا العنوان على البلوكشين
+3. خدمة المراقبة (Watcher Service) تفحص البلوكشين دورياً:
+   - عبر TronGrid API (لـ TRC20)
+   - أو عقدة Tron كاملة (Full Node)
+4. عند اكتشاف تحويل وارد:
+   - التحقق من عدد التأكيدات (Confirmations) — عادة 19+ لـ Tron
+   - تسجيل الإيداع في قاعدة البيانات
+   - تحديث رصيد المستخدم
+   - إرسال إشعار للمستخدم</code></pre>
+<h3>3.3 إرسال USDT (Withdrawal Flow)</h3>
+<pre><code>1. المستخدم يدخل: عنوان المستلم + المبلغ + الشبكة
+2. التحقق من:
+   - صحة العنوان (Address Validation)
+   - كفاية الرصيد (بما في ذلك رسوم الشبكة)
+   - حدود السحب اليومية/الشهرية
+   - 2FA إن كان مفعّلاً
+3. إنشاء طلب سحب بحالة "قيد المراجعة" أو "قيد التنفيذ"
+4. Job في Queue يقوم بـ:
+   - بناء معاملة البلوكشين
+   - توقيعها بالمفتاح الخاص
+   - بثها (Broadcast) للشبكة
+5. مراقبة تأكيد المعاملة
+6. تحديث الحالة + إشعار المستخدم</code></pre>
+<h3>3.4 نموذج المحفظة (Wallet Model)</h3>
+<p>يوجد نموذجان شائعان — يجب اختيار أحدهما مع العميل:</p>
+<h4>النموذج أ: محفظة مخصصة لكل مستخدم (Recommended)</h4>
+<ul><li>كل مستخدم له عنوان بلوكشين فريد</li><li>المفاتيح الخاصة مخزّنة مشفّرة على السيرفر</li><li><strong>ميزة:</strong> تتبع دقيق لكل إيداع</li><li><strong>عيب:</strong> إدارة أمنية أعلى للمفاتيح</li></ul>
+<h4>النموذج ب: محفظة مركزية (Hot Wallet) + عناوين فرعية</h4>
+<ul><li>محفظة رئيسية واحدة (Hot Wallet) للمنصة</li><li>عناوين فرعية (Sub-addresses) أو Memo/Tag لتمييز المستخدمين</li><li><strong>ميزة:</strong> إدارة أسهل للسحوبات</li><li><strong>عيب:</strong> TRC20 لا يدعم Memo بشكل أصلي — يحتاج حلول بديلة</li></ul>
+<p><strong>التوصية:</strong> النموذج أ للمرحلة الأولى مع TRC20.</p>
+</section>
+<section class="section" id="4-التكامل-مع-البلوكشين">
+<h2><span class="num">5</span> 4. التكامل مع البلوكشين</h2>
+<h3>4.1 خيارات التكامل</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>الخيار</th><th>الوصف</th><th>التكلفة</th><th>التعقيد</th></tr></thead>
+<tbody>
+<tr><td><strong>API مزود خارجي</strong></td><td>TronGrid, Infura, Alchemy, QuickNode</td><td>اشتراك شهري</td><td>منخفض</td></tr>
+<tr><td><strong>عقدة كاملة (Full Node)</strong></td><td>تشغيل عقدة Tron/Eth محلياً</td><td>تكلفة سيرفر عالية</td><td>مرتفع</td></tr>
+<tr><td><strong>مكتبات PHP</strong></td><td>iexbase/tron-api, web3.php</td><td>مجاني + تكلفة API</td><td>متوسط</td></tr>
+</tbody></table></div>
+<p><strong>التوصية:</strong> البدء بـ <strong>TronGrid API</strong> (مجاني بحدود) + مكتبة <code>iexbase/tron-api</code> لـ Laravel.</p>
+<h3>4.2 الخدمات الخارجية المطلوبة</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>الخدمة</th><th>الغرض</th><th>مزود مقترح</th></tr></thead>
+<tbody>
+<tr><td>TronGrid API</td><td>قراءة البلوكشين + بث المعاملات</td><td>trongrid.io</td></tr>
+<tr><td>Tron Energy/Bandwidth</td><td>تغطية رسوم الشبكة</td><td>شراء TRX أو استئجار Energy</td></tr>
+<tr><td>SMTP / Email API</td><td>إشعارات البريد</td><td>SendGrid, Mailgun</td></tr>
+<tr><td>SMS Gateway</td><td>2FA عبر SMS</td><td>Twilio, Unifonic</td></tr>
+<tr><td>Cloud KMS</td><td>تشفير المفاتيح</td><td>AWS KMS, HashiCorp Vault</td></tr>
+</tbody></table></div>
+<h3>4.3 رسوم الشبكة (Gas/Energy)</h3>
+<ul><li>تحويلات TRC20 تحتاج <strong>Energy</strong> أو <strong>TRX</strong> كرسوم</li><li>المنصة تحتاج محفظة <strong>TRX</strong> لدفع رسوم السحوبات نيابة عن المستخدمين</li><li>يجب تحديد سياسة: هل الرسوم على المستخدم أم المنصة؟</li></ul>
+</section>
+<section class="section" id="5-الأمان-Security">
+<h2><span class="num">6</span> 5. الأمان (Security)</h2>
+<h3>5.1 متطلبات أمنية إلزامية</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>المتطلب</th><th>التفاصيل</th></tr></thead>
+<tbody>
+<tr><td>تشفير المفاتيح الخاصة</td><td>AES-256-GCM + Master Key في KMS</td></tr>
+<tr><td>HTTPS إلزامي</td><td>TLS 1.3 على كل الاتصالات</td></tr>
+<tr><td>2FA</td><td>TOTP (Google Authenticator) أو SMS</td></tr>
+<tr><td>Rate Limiting</td><td>حد أقصى لمحاولات الدخول والسحب</td></tr>
+<tr><td>IP Whitelisting</td><td>للوحة الإدارة</td></tr>
+<tr><td>Audit Logs</td><td>تسجيل كل عملية حساسة</td></tr>
+<tr><td>CSRF Protection</td><td>Laravel built-in</td></tr>
+<tr><td>Input Validation</td><td>على Frontend و Backend</td></tr>
+<tr><td>Withdrawal Confirmation</td><td>تأكيد عبر البريد أو 2FA قبل التنفيذ</td></tr>
+<tr><td>Cold Wallet</td><td>تخزين الأموال الزائدة في محفظة باردة</td></tr>
+</tbody></table></div>
+<h3>5.2 Hot Wallet vs Cold Wallet</h3>
+<div class="wireframe"><pre>┌─────────────────────────────────────────────┐
+│              Cold Wallet (95%)               │
+│         أموال المستخدمين المخزّنة           │
+│         مفتاح خاص offline / HSM             │
+└──────────────────┬──────────────────────────┘
+                   │ تحويل دوري
+┌──────────────────▼──────────────────────────┐
+│              Hot Wallet (5%)               │
+│         للسحوبات اليومية الفورية            │
+│         مفتاح على السيرفر (مشفّر)           │
+└─────────────────────────────────────────────┘</pre></div>
+<h3>5.3 اختبارات الأمان المطلوبة</h3>
+<ul><li>Penetration Testing قبل الإطلاق</li><li>مراجعة كود (Code Review) للأجزاء الحساسة</li><li>اختبار سيناريوهات: Double Spending, Replay Attacks, SQL Injection</li></ul>
+</section>
+<section class="section" id="6-الموافقات-والامتثال-القانوني-Compliance">
+<h2><span class="num">7</span> 6. الموافقات والامتثال القانوني (Compliance)</h2>
+<h3>6.1 الموافقات المحتملة حسب الدولة</h3>
+<blockquote><p><strong>تنبيه:</strong> المتطلبات تختلف حسب بلد التشغيل وبلد المستخدمين. يجب استشارة محامٍ متخصص في العملات الرقمية.</p></blockquote>
+<div class="table-wrap"><table>
+<thead><tr><th>الموافقة / المتطلب</th><th>الوصف</th><th>إلزامي؟</th></tr></thead>
+<tbody>
+<tr><td><strong>ترخيص مزود خدمات أصول افتراضية (VASP)</strong></td><td>ترخيص من الجهة الرقابية المحلية</td><td>حسب الدولة</td></tr>
+<tr><td><strong>تسجيل شركة</strong></td><td>كيان قانوني مسجّل</td><td>نعم</td></tr>
+<tr><td><strong>KYC (اعرف عميلك)</strong></td><td>التحقق من هوية المستخدم</td><td>موصى به بشدة</td></tr>
+<tr><td><strong>AML (مكافحة غسل الأموال)</strong></td><td>مراقبة المعاملات المشبوهة</td><td>موصى به بشدة</td></tr>
+<tr><td><strong>GDPR / حماية البيانات</strong></td><td>إذا كان هناك مستخدمون أوروبيون</td><td>حسب النطاق</td></tr>
+<tr><td><strong>سياسة الخصوصية</strong></td><td>وثيقة قانونية</td><td>نعم</td></tr>
+<tr><td><strong>شروط الاستخدام</strong></td><td>Terms of Service</td><td>نعم</td></tr>
+<tr><td><strong>إفصاح المخاطر</strong></td><td>تحذير المستخدمين من مخاطر العملات الرقمية</td><td>نعم</td></tr>
+</tbody></table></div>
+<h3>6.2 KYC — مستويات مقترحة</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>المستوى</th><th>المتطلبات</th><th>حدود</th></tr></thead>
+<tbody>
+<tr><td><strong>أساسي</strong></td><td>بريد + هاتف</td><td>استقبال فقط، سحب محدود</td></tr>
+<tr><td><strong>متوسط</strong></td><td>هوية + صورة شخصية</td><td>سحب حتى X USDT/يوم</td></tr>
+<tr><td><strong>كامل</strong></td><td>هوية + إثبات عنوان + مصدر الأموال</td><td>بدون حدود</td></tr>
+</tbody></table></div>
+<h3>6.3 أدوات KYC/AML المقترحة</h3>
+<ul><li><strong>Sumsub</strong>, <strong>Onfido</strong>, <strong>Jumio</strong> — للتحقق من الهوية</li><li><strong>Chainalysis</strong>, <strong>Elliptic</strong> — لتحليل معاملات البلوكشين</li><li>يمكن البدء بـ KYC يدوي من لوحة الإدارة ثم أتمتة لاحقاً</li></ul>
+</section>
+<section class="section" id="7-هيكل-قاعدة-البيانات-مفاهيمي">
+<h2><span class="num">8</span> 7. هيكل قاعدة البيانات (مفاهيمي)</h2>
+<h3>7.1 الجداول الرئيسية</h3>
+<div class="wireframe"><pre>users
+├── id, name, email, phone, password_hash
+├── kyc_status (pending/verified/rejected)
+├── kyc_level (basic/medium/full)
+├── two_factor_enabled, two_factor_secret
+├── status (active/suspended/banned)
+└── timestamps
+
+wallets
+├── id, user_id, network (trc20/erc20/bep20)
+├── address (عنوان البلوكشين)
+├── encrypted_private_key
+├── balance (USDT)
+├── created_at
+
+transactions
+├── id, user_id, wallet_id
+├── type (deposit/withdrawal)
+├── amount, fee, network
+├── tx_hash (هاش المعاملة على البلوكشين)
+├── from_address, to_address
+├── status (pending/confirming/completed/failed)
+├── confirmations
+└── timestamps
+
+withdrawal_requests
+├── id, user_id, amount, to_address, network
+├── status (pending/approved/processing/completed/rejected)
+├── approved_by (admin_id)
+├── tx_hash
+└── timestamps
+
+admin_users
+├── id, name, email, role (super_admin/support/compliance)
+└── permissions
+
+audit_logs
+├── id, user_id, action, ip_address, details
+└── created_at
+
+settings
+├── key, value (حدود السحب، رسوم، إعدادات الشبكة)</pre></div>
+</section>
+<section class="section" id="8-واجهات-API-مفاهيمية">
+<h2><span class="num">9</span> 8. واجهات API (مفاهيمية)</h2>
+<h3>8.1 API المستخدم</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/auth/register</code></td><td>تسجيل حساب جديد</td></tr>
+<tr><td>POST</td><td><code>/api/auth/login</code></td><td>تسجيل الدخول</td></tr>
+<tr><td>POST</td><td><code>/api/auth/2fa/verify</code></td><td>التحقق من 2FA</td></tr>
+<tr><td>GET</td><td><code>/api/wallet</code></td><td>عرض المحفظة والرصيد</td></tr>
+<tr><td>GET</td><td><code>/api/wallet/address</code></td><td>عنوان الاستقبال + QR</td></tr>
+<tr><td>POST</td><td><code>/api/wallet/withdraw</code></td><td>طلب سحب USDT</td></tr>
+<tr><td>GET</td><td><code>/api/transactions</code></td><td>سجل المعاملات</td></tr>
+<tr><td>GET</td><td><code>/api/transactions/{id}</code></td><td>تفاصيل معاملة</td></tr>
+<tr><td>POST</td><td><code>/api/kyc/submit</code></td><td>رفع مستندات KYC</td></tr>
+<tr><td>GET</td><td><code>/api/profile</code></td><td>الملف الشخصي</td></tr>
+<tr><td>PUT</td><td><code>/api/profile</code></td><td>تحديث الملف الشخصي</td></tr>
+</tbody></table></div>
+<h3>8.2 API الإدارة</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Method</th><th>Endpoint</th><th>الوصف</th></tr></thead>
+<tbody>
+<tr><td>GET</td><td><code>/api/admin/users</code></td><td>قائمة المستخدمين</td></tr>
+<tr><td>GET</td><td><code>/api/admin/users/{id}</code></td><td>تفاصيل مستخدم</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/users/{id}/status</code></td><td>تعليق/تفعيل مستخدم</td></tr>
+<tr><td>GET</td><td><code>/api/admin/withdrawals</code></td><td>طلبات السحب</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/withdrawals/{id}/approve</code></td><td>الموافقة على سحب</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/withdrawals/{id}/reject</code></td><td>رفض سحب</td></tr>
+<tr><td>GET</td><td><code>/api/admin/transactions</code></td><td>كل المعاملات</td></tr>
+<tr><td>GET</td><td><code>/api/admin/dashboard</code></td><td>إحصائيات</td></tr>
+<tr><td>GET</td><td><code>/api/admin/kyc</code></td><td>طلبات KYC</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/kyc/{id}/review</code></td><td>مراجعة KYC</td></tr>
+<tr><td>GET</td><td><code>/api/admin/settings</code></td><td>إعدادات النظام</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/settings</code></td><td>تحديث الإعدادات</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="9-هيكل-المشروع-Project-Structure">
+<h2><span class="num">10</span> 9. هيكل المشروع (Project Structure)</h2>
+<h3>9.1 Backend — Laravel</h3>
+<div class="wireframe"><pre>backend/
+├── app/
+│   ├── Http/Controllers/Api/
+│   │   ├── AuthController.php
+│   │   ├── WalletController.php
+│   │   ├── TransactionController.php
+│   │   └── Admin/
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── Wallet.php
+│   │   ├── Transaction.php
+│   │   └── WithdrawalRequest.php
+│   ├── Services/
+│   │   ├── Blockchain/
+│   │   │   ├── TronService.php
+│   │   │   └── ContractInterface.php
+│   │   ├── WalletService.php
+│   │   ├── WithdrawalService.php
+│   │   └── DepositWatcherService.php
+│   ├── Jobs/
+│   │   ├── ProcessWithdrawal.php
+│   │   ├── WatchDeposits.php
+│   │   └── SendNotification.php
+│   └── Events/
+├── config/
+├── database/migrations/
+├── routes/api.php
+└── tests/</pre></div>
+<h3>9.2 Frontend — Vue.js</h3>
+<div class="wireframe"><pre>frontend/
+├── src/
+│   ├── views/
+│   │   ├── auth/
+│   │   │   ├── Login.vue
+│   │   │   └── Register.vue
+│   │   ├── wallet/
+│   │   │   ├── Dashboard.vue
+│   │   │   ├── Receive.vue
+│   │   │   ├── Send.vue
+│   │   │   └── Transactions.vue
+│   │   ├── profile/
+│   │   │   ├── Profile.vue
+│   │   │   └── KYC.vue
+│   │   └── admin/
+│   │       ├── Dashboard.vue
+│   │       ├── Users.vue
+│   │       ├── Withdrawals.vue
+│   │       └── Settings.vue
+│   ├── components/
+│   ├── stores/ (Pinia)
+│   ├── services/ (API calls)
+│   ├── router/
+│   └── locales/ (i18n — عربي/إنجليزي)
+├── public/
+└── package.json</pre></div>
+</section>
+<section class="section" id="10-البنية-التحتية-Infrastructure">
+<h2><span class="num">11</span> 10. البنية التحتية (Infrastructure)</h2>
+<h3>10.1 بيئات التشغيل</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>البيئة</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td><strong>Development</strong></td><td>تطوير محلي (Tron Shasta Testnet)</td></tr>
+<tr><td><strong>Staging</strong></td><td>اختبار قبل الإنتاج (Testnet)</td></tr>
+<tr><td><strong>Production</strong></td><td>الإنتاج (Mainnet)</td></tr>
+</tbody></table></div>
+<h3>10.2 متطلبات السيرفر (Production)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>المكون</th><th>المواصفات المقترحة</th></tr></thead>
+<tbody>
+<tr><td>Application Server</td><td>4 vCPU, 8GB RAM (Laravel)</td></tr>
+<tr><td>Database Server</td><td>2 vCPU, 4GB RAM (MySQL/Postgres)</td></tr>
+<tr><td>Redis</td><td>1 vCPU, 2GB RAM</td></tr>
+<tr><td>Queue Worker</td><td>2 vCPU, 4GB RAM</td></tr>
+<tr><td>CDN</td><td>CloudFlare للملفات الثابتة</td></tr>
+<tr><td>SSL</td><td>Let's Encrypt أو CloudFlare</td></tr>
+<tr><td>Backup</td><td>نسخ يومي لقاعدة البيانات</td></tr>
+</tbody></table></div>
+<h3>10.3 مزودي سحابة مقترحون</h3>
+<ul><li>AWS, DigitalOcean, Hetzner, Linode</li><li><strong>تنبيه:</strong> بعض مزودي السحابة يقيّدون تطبيقات العملات الرقمية — تحقق من السياسات.</li></ul>
+</section>
+<section class="section" id="11-الاختبار-Testing-Strategy">
+<h2><span class="num">12</span> 11. الاختبار (Testing Strategy)</h2>
+<h3>11.1 أنواع الاختبارات</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>النوع</th><th>الأداة</th><th>التغطية</th></tr></thead>
+<tbody>
+<tr><td>Unit Tests</td><td>PHPUnit (Laravel)</td><td>Services, Models</td></tr>
+<tr><td>Feature Tests</td><td>PHPUnit</td><td>API Endpoints</td></tr>
+<tr><td>Frontend Tests</td><td>Vitest + Vue Test Utils</td><td>Components</td></tr>
+<tr><td>E2E Tests</td><td>Cypress / Playwright</td><td>User Flows</td></tr>
+<tr><td>Blockchain Tests</td><td>Tron Shasta Testnet</td><td>إيداع وسحب حقيقي على Testnet</td></tr>
+</tbody></table></div>
+<h3>11.2 سيناريوهات اختبار حرجة</h3>
+<ol><li>تسجيل مستخدم → إنشاء محفظة → التحقق من العنوان</li><li>إيداع USDT على Testnet → اكتشاف تلقائي → تحديث الرصيد</li><li>طلب سحب → موافقة → تنفيذ على البلوكشين → تأكيد</li><li>محاولة سحب برصيد غير كافٍ → رفض</li><li>محاولة سحب لعنوان غير صالح → رفض</li><li>تفعيل 2FA → محاولة سحب بدون 2FA → رفض</li></ol>
+</section>
+<section class="section" id="12-المراقبة-والتنبيهات-Monitoring">
+<h2><span class="num">13</span> 12. المراقبة والتنبيهات (Monitoring)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>الأداة</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td>Laravel Telescope</td><td>تتبع الطلبات والأخطاء (Dev)</td></tr>
+<tr><td>Sentry</td><td>تتبع الأخطاء (Production)</td></tr>
+<tr><td>Laravel Horizon</td><td>مراقبة Queues</td></tr>
+<tr><td>Uptime Robot</td><td>مراقبة توفر الموقع</td></tr>
+<tr><td>Custom Alerts</td><td>تنبيه عند: رصيد Hot Wallet منخفض، فشل معاملة، محاولة اختراق</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="13-المخاطر-التقنية-والتخفيف-منها">
+<h2><span class="num">14</span> 13. المخاطر التقنية والتخفيف منها</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>الخطر</th><th>الاحتمال</th><th>التأثير</th><th>التخفيف</th></tr></thead>
+<tbody>
+<tr><td>اختراق المفاتيح الخاصة</td><td>متوسط</td><td>كارثي</td><td>KMS + Cold Wallet + 2FA</td></tr>
+<tr><td>فشل عقدة البلوكشين</td><td>متوسط</td><td>عالي</td><td>مزود API احتياطي</td></tr>
+<tr><td>Double Spending</td><td>منخفض</td><td>عالي</td><td>انتظار Confirmations كافية</td></tr>
+<tr><td>تأخر في اكتشاف الإيداعات</td><td>متوسط</td><td>متوسط</td><td>Watcher متعدد + Webhook</td></tr>
+<tr><td>رسوم Gas مرتفعة (ERC20)</td><td>عالي</td><td>متوسط</td><td>البدء بـ TRC20 فقط</td></tr>
+<tr><td>تغييرات تنظيمية</td><td>متوسط</td><td>عالي</td><td>استشارة قانونية مستمرة</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="14-الحزم-والمكتبات-المقترحة">
+<h2><span class="num">15</span> 14. الحزم والمكتبات المقترحة</h2>
+<h3>Laravel (Backend)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>الحزمة</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td><code>laravel/sanctum</code></td><td>API Authentication</td></tr>
+<tr><td><code>iexbase/tron-api</code></td><td>تكامل Tron Blockchain</td></tr>
+<tr><td><code>pragmarx/google2fa-laravel</code></td><td>2FA</td></tr>
+<tr><td><code>spatie/laravel-permission</code></td><td>صلاحيات الإدارة</td></tr>
+<tr><td><code>spatie/laravel-activitylog</code></td><td>Audit Logs</td></tr>
+<tr><td><code>laravel/horizon</code></td><td>Queue Management</td></tr>
+<tr><td><code>bacon/bacon-qr-code</code></td><td>توليد QR Codes</td></tr>
+</tbody></table></div>
+<h3>Vue.js (Frontend)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>الحزمة</th><th>الغرض</th></tr></thead>
+<tbody>
+<tr><td><code>vue@3</code></td><td>Framework</td></tr>
+<tr><td><code>vue-router@4</code></td><td>Routing</td></tr>
+<tr><td><code>pinia</code></td><td>State Management</td></tr>
+<tr><td><code>axios</code></td><td>HTTP Client</td></tr>
+<tr><td><code>vue-i18n</code></td><td>تعدد اللغات</td></tr>
+<tr><td><code>tailwindcss</code></td><td>Styling</td></tr>
+<tr><td><code>headlessui/vue</code></td><td>UI Components</td></tr>
+<tr><td><code>qrcode.vue</code></td><td>QR Code Display</td></tr>
+<tr><td><code>chart.js</code> + <code>vue-chartjs</code></td><td>رسوم بيانية (لوحة الإدارة)</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="15-قرارات-يجب-اتخاذها-قبل-البدء">
+<h2><span class="num">16</span> 15. قرارات يجب اتخاذها قبل البدء</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>القرار</th><th>الخيارات</th><th>التوصية</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>الشبكة المدعومة</td><td>TRC20 / ERC20 / BEP20 / الكل</td><td>TRC20 أولاً</td></tr>
+<tr><td>2</td><td>نموذج المحفظة</td><td>مخصصة / مركزية</td><td>مخصصة لكل مستخدم</td></tr>
+<tr><td>3</td><td>KYC</td><td>إلزامي / اختياري / حسب الحد</td><td>إلزامي للسحب</td></tr>
+<tr><td>4</td><td>موافقة السحب</td><td>تلقائي / يدوي / هجين</td><td>هجين (تلقائي تحت حد معين)</td></tr>
+<tr><td>5</td><td>من يدفع رسوم الشبكة</td><td>المستخدم / المنصة</td><td>المستخدم</td></tr>
+<tr><td>6</td><td>اللغات</td><td>عربي / إنجليزي / كلاهما</td><td>كلاهما</td></tr>
+<tr><td>7</td><td>2FA</td><td>إلزامي / اختياري</td><td>إلزامي للسحب</td></tr>
+<tr><td>8</td><td>مزود KYC</td><td>يدوي / Sumsub / Onfido</td><td>يدوي أولاً</td></tr>
+</tbody></table></div>
+</section>
+<section class="section" id="16-ملخص">
+<h2><span class="num">17</span> 16. ملخص</h2>
+<p>هذا المشروع <strong>قابل للتنفيذ</strong> باستخدام Laravel + Vue.js، لكنه يتطلب:</p>
+<ol><li><strong>خبرة في البلوكشين</strong> (ليس تطوير ويب تقليدي فقط)</li><li><strong>اهتمام أمني عالي</strong> (أموال حقيقية)</li><li><strong>استشارة قانونية</strong> قبل الإطلاق</li><li><strong>اختبار مكثف</strong> على Testnet قبل Mainnet</li><li><strong>بنية تحتية موثوقة</strong> مع نسخ احتياطي ومراقبة</li></ol>
+<p>البدء بشبكة TRC20 واحدة ونموذج محفظة مخصصة هو المسار الأقل تعقيداً والأسرع للإطلاق.</p>
+<p>*هذه الوثيقة مرجع تقني لفريق التطوير. أي تعديل على النطاق أو القرارات المعمارية يجب توثيقه واعتماده من أصحاب المصلحة.*</p>
+</section>
+    <footer class="doc-footer">
+      <p>هذه الوثيقة مرجع تقني لفريق التطوير. أي تعديل على النطاق أو القرارات المعمارية يجب توثيقه واعتماده من أصحاب المصلحة.</p>
+      <p style="margin-top:0.5rem;">يوليو 2026 — جميع الحقوق محفوظة</p>
+    </footer>
+  </main>
+</body>
+</html>
