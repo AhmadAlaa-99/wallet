@@ -741,50 +741,21 @@ def post_process_html(html: str, doc_type: str) -> str:
         # Timeline phases bar
         phases_bar = '''
 <div class="phases-bar">
-  <div class="phase" style="flex:2"><span class="phase-num">1</span><span class="phase-name">التخطيط</span><span class="phase-duration">أسبوعان</span></div>
+  <div class="phase" style="flex:1"><span class="phase-num">1</span><span class="phase-name">التخطيط</span><span class="phase-duration">أسبوع</span></div>
   <div class="phase-arrow">←</div>
-  <div class="phase" style="flex:2"><span class="phase-num">2</span><span class="phase-name">التصميم</span><span class="phase-duration">أسبوعان</span></div>
+  <div class="phase" style="flex:1"><span class="phase-num">2</span><span class="phase-name">التصميم</span><span class="phase-duration">أسبوع</span></div>
   <div class="phase-arrow">←</div>
-  <div class="phase" style="flex:8"><span class="phase-num">3</span><span class="phase-name">التطوير</span><span class="phase-duration">8 أسابيع</span></div>
+  <div class="phase" style="flex:6"><span class="phase-num">3</span><span class="phase-name">التطوير</span><span class="phase-duration">6 أسابيع</span></div>
   <div class="phase-arrow">←</div>
-  <div class="phase" style="flex:2"><span class="phase-num">4</span><span class="phase-name">الاختبار</span><span class="phase-duration">أسبوعان</span></div>
+  <div class="phase" style="flex:1"><span class="phase-num">4</span><span class="phase-name">الاختبار</span><span class="phase-duration">أسبوع</span></div>
   <div class="phase-arrow">←</div>
   <div class="phase" style="flex:1"><span class="phase-num">5</span><span class="phase-name">الإطلاق</span><span class="phase-duration">أسبوع</span></div>
 </div>
-<p style="text-align:center;margin:1rem 0;font-weight:600;color:var(--primary);">المدة الإجمالية: 14-15 أسبوع (3.5 شهر تقريباً)</p>
+<p style="text-align:center;margin:1rem 0;font-weight:600;color:var(--primary);">المدة الإجمالية: 10 أسابيع (2.5 شهر)</p>
 '''
         html = html.replace(
             '<h3>6.1 نظرة عامة على المراحل</h3>',
             '<h3>6.1 نظرة عامة على المراحل</h3>' + phases_bar
-        )
-
-        # Steps for next steps
-        steps_html = '''
-<div class="steps">
-  <div class="step-row">
-    <div class="step">① مراجعة العرض</div>
-    <span class="step-arrow">↓</span>
-    <div class="step">② اعتماد النطاق والجدول</div>
-    <span class="step-arrow">↓</span>
-    <div class="step">③ توقيع العقد</div>
-    <span class="step-arrow">↓</span>
-    <div class="step">④ تسليم المتطلبات</div>
-    <span class="step-arrow">↓</span>
-    <div class="step">⑤ انطلاقة المشروع 🚀</div>
-  </div>
-</div>
-'''
-        html = re.sub(
-            r'<h2><span class="num">\d+</span> 14\. الخطوات التالية</h2>',
-            lambda m: m.group(0) + steps_html,
-            html,
-            count=1
-        )
-        html = re.sub(
-            r'(<div class="steps">.*?</div>\n)\s*<pre><code>①.*?</code></pre>',
-            r'\1',
-            html,
-            flags=re.DOTALL
         )
 
     if doc_type == 'developer':
