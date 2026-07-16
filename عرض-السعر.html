@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عرض سعر وتنفيذ — مشروع Wallet</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --primary-light: #ccfbf1;
+  --accent: #0e7490;
+  --bg: #f0f4f8;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --success: #059669;
+  --warning: #d97706;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.06);
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  direction: rtl;
+}
+
+.cover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--accent) 100%);
+  color: white;
+  padding: 3.5rem 1.5rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 45%);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.cover .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(255,255,255,0.28);
+}
+
+.cover h1 {
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.cover .subtitle {
+  font-size: 1.1rem;
+  opacity: 0.92;
+  margin-bottom: 1.75rem;
+}
+
+.cover .price-hero {
+  display: inline-block;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 14px;
+  padding: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.cover .price-hero .label {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  display: block;
+}
+
+.cover .price-hero .amount {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cover .price-hero .note {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-top: 0.25rem;
+}
+
+.cover .meta {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem 3.5rem;
+}
+
+.toc {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.75rem;
+  margin: -2rem auto 1.5rem;
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+
+.toc h2 {
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.toc ol {
+  columns: 2;
+  column-gap: 2rem;
+  padding-right: 1.2rem;
+}
+
+.toc li { margin-bottom: 0.35rem; break-inside: avoid; }
+
+.toc a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.toc a:hover { color: var(--primary); }
+
+.section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.section h2 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 3px solid var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.section h2 .num {
+  background: var(--primary);
+  color: white;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.section h3 {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin: 1.35rem 0 0.65rem;
+  font-weight: 600;
+}
+
+.section p { margin-bottom: 0.7rem; }
+
+.section ul, .section ol {
+  margin: 0.4rem 0 1rem;
+  padding-right: 1.4rem;
+}
+
+.section li { margin-bottom: 0.3rem; }
+
+.section strong { color: var(--primary-dark); font-weight: 600; }
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+th {
+  padding: 0.8rem 1rem;
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tbody tr:hover { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr.total-row {
+  background: #f0fdfa;
+  font-weight: 700;
+}
+tbody tr.total-row td { color: var(--primary-dark); }
+
+.amount { white-space: nowrap; font-weight: 600; color: var(--primary-dark); direction: ltr; display: inline-block; }
+
+blockquote {
+  background: linear-gradient(135deg, #ecfeff 0%, #f0fdfa 100%);
+  border-right: 4px solid var(--accent);
+  padding: 0.9rem 1.15rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+  color: #155e75;
+  font-size: 0.92rem;
+}
+
+.phase {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+  margin: 0.85rem 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.phase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.phase-head h3 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.05rem;
+}
+
+.phase-weeks {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.phase .deliverable {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.phase .deliverable strong { color: var(--primary-dark); }
+
+.payment-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.pay-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem;
+  text-align: center;
+  background: #fff;
+}
+
+.pay-card.first {
+  border-color: #99f6e4;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+}
+
+.pay-card .pct {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.pay-card .money {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  margin: 0.25rem 0 0.5rem;
+  direction: ltr;
+}
+
+.pay-card .when {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.feature-box {
+  padding: 1.15rem;
+  border-radius: 10px;
+}
+
+.feature-box.yes {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.feature-box.no {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.feature-box h4 {
+  margin-bottom: 0.65rem;
+  font-size: 0.95rem;
+}
+
+.feature-box.yes h4 { color: #047857; }
+.feature-box.no h4 { color: #b91c1c; }
+
+.feature-box ul {
+  padding-right: 1.15rem;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.summary-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+}
+
+.summary-item .k {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.summary-item .v {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.sign-table td {
+  height: 3rem;
+  min-width: 8rem;
+}
+
+.footer-note {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+@media (max-width: 720px) {
+  .toc ol { columns: 1; }
+  .payment-cards { grid-template-columns: 1fr; }
+  .feature-grid, .summary-grid { grid-template-columns: 1fr; }
+  .section { padding: 1.35rem 1.15rem; }
+  .cover { padding: 2.5rem 1.15rem 3.25rem; }
+}
+
+@media print {
+  body { background: white; }
+  .cover { break-after: avoid; }
+  .section { box-shadow: none; break-inside: avoid; }
+  .toc { box-shadow: none; margin-top: 1rem; }
+}
+  </style>
+</head>
+<body>
+
+  <header class="cover">
+    <div class="cover-content">
+      <div class="badge">عرض سعر رسمي</div>
+      <h1>Wallet</h1>
+      <p class="subtitle">عرض سعر وتنفيذ المشروع</p>
+      <div class="price-hero">
+        <span class="label">إجمالي قيمة التنفيذ</span>
+        <div class="amount">$2,700</div>
+        <div class="note">غير شامل التكاليف التشغيلية الشهرية (OTP + VPS)</div>
+      </div>
+      <div class="meta">
+        <span>16 يوليو 2026</span>
+        <span>التنفيذ: شهران ونصف</span>
+        <span>الدعم: 3 أشهر</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="toc">
+      <h2>محتويات العرض</h2>
+      <ol>
+        <li><a href="#scope">نطاق العمل المشمول</a></li>
+        <li><a href="#plan">خطة العمل والتسليم</a></li>
+        <li><a href="#payments">جدول الدفعات</a></li>
+        <li><a href="#support">خطة الدعم بعد الإطلاق</a></li>
+        <li><a href="#roles">مسؤوليات الطرفين</a></li>
+        <li><a href="#summary">ملخص العرض</a></li>
+        <li><a href="#approve">اعتماد العرض</a></li>
+      </ol>
+    </nav>
+
+    <section class="section" id="scope">
+      <h2><span class="num">1</span> نطاق العمل المشمول</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>البند</th>
+              <th>الوصف</th>
+              <th>القيمة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>واجهات الاستخدام (UI)</td>
+              <td>تصميم وتنفيذ واجهات التطبيق ولوحة التحكم بما يتوافق مع هوية المنتج وتجربة المستخدم</td>
+              <td><span class="amount">$400</span></td>
+            </tr>
+            <tr>
+              <td>التطبيق</td>
+              <td>تطوير تطبيق Wallet (واجهات المستخدم + الربط مع الـ API)</td>
+              <td><span class="amount">$800</span></td>
+            </tr>
+            <tr>
+              <td>داشبورد + باك إند + تيستر ومتابعة</td>
+              <td>لوحة إدارة، خوادم وواجهات برمجية، اختبارات وظيفية، ومتابعة جودة حتى التسليم</td>
+              <td><span class="amount">$1,200</span></td>
+            </tr>
+            <tr>
+              <td>إدارة السيرفر</td>
+              <td>إعداد السيرفر، النشر، النسخ الاحتياطي الأساسي، ومراقبة التشغيل الأولية</td>
+              <td><span class="amount">$300</span></td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2"><strong>المجموع</strong></td>
+              <td><span class="amount">$2,700</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>غير مشمول في السعر أعلاه (تكاليف تشغيلية شهرية — على العميل)</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>البند</th>
+              <th>التكلفة الشهرية</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>OTP (رسائل التحقق)</td>
+              <td>حسب الخدمة المستخدمة</td>
+              <td>يعتمد على مزوّد الخدمة المختار والاستهلاك الفعلي</td>
+            </tr>
+            <tr>
+              <td>VPS / الاستضافة</td>
+              <td><span class="amount">$12–30 / شهر</span></td>
+              <td>حسب المواصفات المطلوبة وحجم الاستخدام</td>
+            </tr>
+            <tr>
+              <td>النطاق / شهادة SSL / متاجر التطبيقات</td>
+              <td>حسب الحاجة</td>
+              <td>إن طُلبت لاحقاً</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote>
+        تكلفة OTP تُحدد حسب الخدمة المستخدمة؛ تكلفة الـ VPS ضمن النطاق أعلاه حسب المواصفات.
+      </blockquote>
+    </section>
+
+    <section class="section" id="plan">
+      <h2><span class="num">2</span> خطة العمل والتسليم (10 أسابيع)</h2>
+
+      <div class="phase">
+        <div class="phase-head">
+          <h3>المرحلة 1 — التأسيس والتصميم</h3>
+          <span class="phase-weeks">الأسبوع 1–2</span>
+        </div>
+        <ul>
+          <li>جمع المتطلبات وتثبيت نطاق الميزات</li>
+          <li>هيكلة المنتج وتدفقات المستخدم الأساسية</li>
+          <li>تصميم واجهات التطبيق والداشبورد</li>
+          <li>إعداد بيئة التطوير والسيرفر الأولي</li>
+        </ul>
+        <p class="deliverable"><strong>مخرجات المرحلة:</strong> نماذج الواجهات المعتمدة + خطة تقنية مختصرة</p>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head">
+          <h3>المرحلة 2 — البناء الأساسي</h3>
+          <span class="phase-weeks">الأسبوع 3–6</span>
+        </div>
+        <ul>
+          <li>تطوير الـ Backend والـ APIs</li>
+          <li>بناء التطبيق وربطه بالخدمات</li>
+          <li>بناء لوحة التحكم (Dashboard)</li>
+          <li>دمج OTP وإعداد الحسابات الأساسية</li>
+          <li>اختبارات داخلية أولية</li>
+        </ul>
+        <p class="deliverable"><strong>مخرجات المرحلة:</strong> نسخة تجريبية (Beta) قابلة للتجربة داخلياً</p>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head">
+          <h3>المرحلة 3 — الإكمال والاختبار</h3>
+          <span class="phase-weeks">الأسبوع 7–9</span>
+        </div>
+        <ul>
+          <li>إكمال الميزات المتفق عليها</li>
+          <li>اختبار وظيفي شامل (Tester)</li>
+          <li>إصلاح الملاحظات وتحسين الأداء</li>
+          <li>تجهيز النشر على بيئة الإنتاج</li>
+          <li>إعداد النسخ الاحتياطي والمراقبة الأساسية</li>
+        </ul>
+        <p class="deliverable"><strong>مخرجات المرحلة:</strong> نسخة جاهزة للإطلاق + تقرير اختبارات</p>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head">
+          <h3>المرحلة 4 — الإطلاق والتسليم</h3>
+          <span class="phase-weeks">الأسبوع 10</span>
+        </div>
+        <ul>
+          <li>النشر النهائي على السيرفر</li>
+          <li>تسليم حسابات الإدارة والوثائق الأساسية</li>
+          <li>تدريب مختصر على استخدام الداشبورد</li>
+          <li>بدء فترة الدعم ما بعد الإطلاق</li>
+        </ul>
+        <p class="deliverable"><strong>مخرجات المرحلة:</strong> إطلاق رسمي + محضر تسليم</p>
+      </div>
+    </section>
+
+    <section class="section" id="payments">
+      <h2><span class="num">3</span> جدول الدفعات</h2>
+
+      <div class="payment-cards">
+        <div class="pay-card first">
+          <div class="pct">15%</div>
+          <div class="money">$405</div>
+          <div class="when">الدفعة 1<br>عند توقيع العرض / بدء العمل</div>
+        </div>
+        <div class="pay-card">
+          <div class="pct">40%</div>
+          <div class="money">$1,080</div>
+          <div class="when">الدفعة 2<br>عند تسليم النسخة التجريبية</div>
+        </div>
+        <div class="pay-card">
+          <div class="pct">45%</div>
+          <div class="money">$1,215</div>
+          <div class="when">الدفعة 3<br>عند الإطلاق والتسليم النهائي</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الدفعة</th>
+              <th>التوقيت</th>
+              <th>النسبة</th>
+              <th>المبلغ</th>
+              <th>الشرط</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>الدفعة 1</td>
+              <td>عند توقيع العرض / بدء العمل</td>
+              <td>15%</td>
+              <td><span class="amount">$405</span></td>
+              <td>بدء المرحلة 1</td>
+            </tr>
+            <tr>
+              <td>الدفعة 2</td>
+              <td>عند تسليم النسخة التجريبية (نهاية المرحلة 2)</td>
+              <td>40%</td>
+              <td><span class="amount">$1,080</span></td>
+              <td>اعتماد الـ Beta</td>
+            </tr>
+            <tr>
+              <td>الدفعة 3</td>
+              <td>عند الإطلاق والتسليم النهائي</td>
+              <td>45%</td>
+              <td><span class="amount">$1,215</span></td>
+              <td>التسليم والإطلاق</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2"><strong>الإجمالي</strong></td>
+              <td>100%</td>
+              <td><span class="amount">$2,700</span></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>ملاحظات الدفع</h3>
+      <ul>
+        <li>التكاليف التشغيلية (OTP / VPS) تُدفع مباشرة لمزوّدي الخدمة، أو تُفوتر شهرياً بشكل منفصل إن تولّينا الاشتراك نيابةً عنك.</li>
+        <li>أي تعديل خارج النطاق المتفق عليه يُسعَّر كمهمة إضافية قبل التنفيذ.</li>
+        <li>التأخير في اعتماد المخرجات أو سداد الدفعة يؤجّل الجدول الزمني بنفس مدة التأخير.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="support">
+      <h2><span class="num">4</span> خطة الدعم بعد الإطلاق (3 أشهر)</h2>
+      <p>مدة الدعم: <strong>90 يوماً من تاريخ الإطلاق</strong>.</p>
+
+      <div class="feature-grid">
+        <div class="feature-box yes">
+          <h4>يشمل الدعم</h4>
+          <ul>
+            <li>إصلاح الأعطال والأخطاء المتعلقة بالنطاق المسلَّم</li>
+            <li>متابعة استقرار السيرفر والمراقبة الأساسية</li>
+            <li>دعم فني عبر قناة تواصل متفق عليها (وقت استجابة مستهدف خلال يوم عمل)</li>
+            <li>تحديثات أمنية وصيانة خفيفة عند الحاجة</li>
+            <li>مساعدة في ضبط إعدادات OTP / السيرفر ضمن الاستخدام الطبيعي</li>
+          </ul>
+        </div>
+        <div class="feature-box no">
+          <h4>لا يشمل الدعم</h4>
+          <ul>
+            <li>ميزات جديدة أو تغييرات جوهرية في النطاق</li>
+            <li>إعادة تصميم الواجهات</li>
+            <li>حملات تسويق أو محتوى</li>
+            <li>تجاوزات استهلاك OTP أو ترقية بنية تحتية كبيرة (تُسعَّر منفصلة)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>بعد انتهاء الـ 3 أشهر</h3>
+      <p>يمكن التحوّل إلى عقد صيانة شهري اختياري (يُحدد لاحقاً حسب حجم النظام وحجم الطلبات).</p>
+    </section>
+
+    <section class="section" id="roles">
+      <h2><span class="num">5</span> مسؤوليات الطرفين</h2>
+
+      <div class="feature-grid">
+        <div class="feature-box yes">
+          <h4>فريق التنفيذ</h4>
+          <ul>
+            <li>التسليم وفق الخطة والمراحل أعلاه</li>
+            <li>جودة الكود والاختبارات ضمن النطاق</li>
+            <li>إعداد السيرفر والنشر الأولي</li>
+            <li>الدعم لمدة 3 أشهر بعد الإطلاق</li>
+          </ul>
+        </div>
+        <div class="feature-box yes">
+          <h4>العميل</h4>
+          <ul>
+            <li>توفير المتطلبات والمواد (شعارات، نصوص، سياسات، حسابات متاجر إن لزم)</li>
+            <li>اعتماد التصاميم والمراحل في وقت معقول</li>
+            <li>سداد الدفعات حسب الجدول</li>
+            <li>تغطية التكاليف التشغيلية (OTP / VPS)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="summary">
+      <h2><span class="num">6</span> ملخص العرض للعميل</h2>
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="k">تطوير وتنفيذ المشروع</span>
+          <span class="v">$2,700</span>
+        </div>
+        <div class="summary-item">
+          <span class="k">مدة التنفيذ</span>
+          <span class="v">شهران ونصف</span>
+        </div>
+        <div class="summary-item">
+          <span class="k">الدعم بعد الإطلاق</span>
+          <span class="v">3 أشهر مشمولة</span>
+        </div>
+        <div class="summary-item">
+          <span class="k">OTP + VPS</span>
+          <span class="v">تشغيل شهري منفصل</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approve">
+      <h2><span class="num">7</span> اعتماد العرض</h2>
+      <p>بالموافقة على هذا العرض، يُعتبر اتفاقاً على النطاق والسعر وجدول الدفعات وخطة الدعم المذكورة أعلاه.</p>
+
+      <div class="table-wrap">
+        <table class="sign-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>العميل</th>
+              <th>المنفّذ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>الاسم</td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>التوقيع</td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>التاريخ</td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="footer-note">هذا العرض صالح لمدة 14 يوماً من تاريخه، ما لم يُتفق على غير ذلك.</p>
+    </section>
+  </div>
+
+</body>
+</html>
